@@ -532,7 +532,7 @@ nextMonth=function(){
  if(s.dialog||s.action)return formerNext();
  v5Init();
  // A living household pays maintenance, but never falls into negative currency.
- const cost=monthlyCosts();s.money=Math.max(0,s.money-cost);s.expensesPaid+=cost;
+ const cost=monthlyCosts();s.money=Math.max(0,s.money+12-cost);s.expensesPaid+=cost;
  if((s.turns+1)%12===0){
    const tax=annualTax();s.money=Math.max(0,s.money-tax);s.taxesPaid+=tax;
    if(tax>0)record("세곡과 가문 부담금 "+fmt(tax)+"냥을 납부하였다.");
