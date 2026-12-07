@@ -318,6 +318,7 @@ const nextV1=nextMonth;nextMonth=function(){
  s.v2History.push(idx);const event=personalEvents[idx];showEvent({...event,id:"person-"+idx},"event")
  }}
 };
+$("nextBtn").onclick=nextMonth;
 ensureV2();refresh();
 
 </script>
