@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>왕조의 새벽 · 가문 경영 프리뷰</title>
+<style>
+:root{--bg:#141d22;--panel:#243238;--line:#53645d;--gold:#eacb83;--pale:#efe8d6;--muted:#b5c1bc;--green:#659a81}
+*{box-sizing:border-box}body{margin:0;color:var(--pale);background:radial-gradient(ellipse at 60% 0%,#314a48,#111a1d 80%);font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif;line-height:1.5}
+button{font:inherit;cursor:pointer;color:inherit}button:disabled{opacity:.4;cursor:not-allowed}
+.top{padding:18px 22px;background:#142322d9;border-bottom:1px solid #657265;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-family:serif;font-size:29px;font-weight:700;color:var(--gold);letter-spacing:2px}.small{font-size:12px;color:var(--muted)}
+.layout{max-width:1360px;padding:20px;margin:auto;display:grid;grid-template-columns:240px minmax(0,1fr) 270px;gap:16px}
+.panel{background:#253337ed;border:1px solid #66746b;border-radius:14px;padding:17px;box-shadow:0 8px 30px #0002}
+h2{font-size:18px;color:var(--gold);margin:0 0 12px}h3{font-size:15px;color:#ead7a9;margin:15px 0 8px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{border:1px solid #65736a;border-radius:8px;padding:9px;background:#19272b}.stat b{display:block;font-size:20px;color:#f3deab}
+.pill{display:inline-block;background:#40594f;border:1px solid #779080;border-radius:30px;padding:3px 9px;font-size:12px}
+.btn{background:#354d48;border:1px solid #819080;padding:9px 11px;border-radius:9px;transition:.2s}.btn:hover:not(:disabled){background:#567468;transform:translateY(-1px)}.btn.active,.btn.primary{background:#886c3d;color:white;border-color:#d0b16b}
+.actions{display:flex;flex-wrap:wrap;gap:8px}.actions .btn{flex:1;min-width:110px}
+.view{display:none}.view.active{display:block}.hero{padding:19px 20px;border-radius:12px;background:linear-gradient(100deg,#34493d,#1a302d);margin-bottom:14px}
+.house-scene{position:relative;overflow:hidden;border:1px solid #98a28a;border-radius:13px;height:285px;background:linear-gradient(#66827e 0 58%,#5c7853 58% 100%);display:flex;justify-content:center;align-items:end;padding:0 12px 30px}
+.sun{position:absolute;right:45px;top:24px;width:55px;height:55px;border-radius:50%;background:#f1d796;box-shadow:0 0 60px #ffdf9c}
+.mountain{position:absolute;width:160%;height:160px;background:#526f69;clip-path:polygon(0 80%,15% 40%,27% 75%,41% 30%,58% 75%,74% 20%,88% 70%,100% 38%,100% 100%,0 100%);top:44px}
+.hanok{position:relative;z-index:2;width:260px;max-width:80%;height:115px;border:9px solid #8f6442;background:#e5d4af;display:flex;justify-content:space-evenly;align-items:end;padding:0 14px}
+.hanok:before{content:"";position:absolute;bottom:100%;left:-27px;width:calc(100% + 54px);height:64px;background:#353c3f;clip-path:polygon(0 95%,15% 65%,32% 6%,68% 6%,85% 65%,100% 95%,94% 98%,6% 98%);border-bottom:7px solid #4c463c}
+.door{height:77px;width:38px;background:repeating-linear-gradient(90deg,#775c42 0 3px,#d4c4a4 3px 12px);border:4px solid #765439}.side-building{position:relative;z-index:1;width:110px;height:68px;background:#dfc99c;border:6px solid #8f6846}.side-building:before{content:"";position:absolute;bottom:100%;left:-14px;width:calc(100% + 28px);height:34px;background:#394345;clip-path:polygon(0 95%,50% 0,100% 95%)}
+.scene-caption{position:absolute;z-index:3;left:15px;top:13px;background:#182b2bc4;padding:7px 12px;border-radius:9px}
+.progress{height:9px;border-radius:8px;background:#122124;overflow:hidden;margin:5px 0 12px}.progress>i{display:block;height:100%;background:#c2a669}
+.quest,.item,.feed{padding:10px 0;border-bottom:1px solid #54665d}.quest:last-child,.item:last-child,.feed:last-child{border:0}
+.quest.done{opacity:.8}.feed{font-size:13px}.feed strong{color:var(--gold)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:9px}.row>*{min-width:0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.person{border:1px solid #68786d;border-radius:10px;background:#1c2a2e;padding:13px}
+.avatar{font-size:35px;margin-bottom:6px}.tag{font-size:12px;color:#e9c781}
+.notice{padding:10px;border:1px solid #92855b;background:#51483255;border-radius:9px;margin:12px 0}.foot{max-width:1360px;margin:0 auto 25px;padding:0 20px;color:#b9c4ba;font-size:12px}
+@media(max-width:1020px){.layout{grid-template-columns:1fr 1fr}.main{grid-column:1 / -1;grid-row:1}.right{grid-column:2}.left{grid-column:1}}
+@media(max-width:620px){.layout{display:block;padding:10px}.panel{margin-bottom:12px}.cards{grid-template-columns:1fr}.brand{font-size:23px}.house-scene{height:240px}.hanok{width:205px}.side-building{width:70px}}
+</style></head><body>
+<header class="top"><div><div class="brand">王朝의 새벽</div><div class="small">가문 경영 플레이어블 프리뷰 · 별도 실험 버전</div></div><div class="actions"><span id="date" class="pill"></span><button class="btn" id="reset">새 가문 시작</button><a class="btn" href="../../">기존 본편</a></div></header>
+<div class="layout">
+<aside class="panel left"><h2>🏯 김씨 가문</h2><div class="small">가주 김도윤 · 몰락한 사대부 가문</div><h3>가문 현황</h3><div class="stats"><div class="stat">재산<b id="money"></b></div><div class="stat">명성<b id="fame"></b></div><div class="stat">학문<b id="study"></b></div><div class="stat">세력<b id="power"></b></div></div><h3>이달의 행동</h3><div class="small" id="ap"></div><div class="progress"><i id="apbar"></i></div><nav class="actions" style="display:grid"><button class="btn active" data-page="home">🏠 가문 본당</button><button class="btn" data-page="family">👪 가족과 가솔</button><button class="btn" data-page="estate">🌾 영지와 건설</button><button class="btn" data-page="rivals">⚔️ 경쟁 가문</button></nav></aside>
+<main class="main">
+<section id="home" class="view active"><div class="hero"><div class="small">가문의 역사는 당신의 선택으로 이어집니다</div><h2 style="font-size:23px;margin:6px 0">한미한 집안을 다시 일으켜 세우십시오</h2><div id="summary"></div></div>
+<div class="house-scene"><div class="sun"></div><div class="mountain"></div><div class="scene-caption" id="houseLabel"></div><div class="side-building" id="annex" hidden></div><div class="hanok"><div class="door"></div><div class="door"></div><div class="door"></div></div><div class="side-building" id="academy" hidden></div></div>
+<div class="notice" id="story"></div><h2>이번 달의 결정</h2><div class="actions"><button class="btn" data-action="study">📚 학문 연마</button><button class="btn" data-action="work">🪙 재산 모으기</button><button class="btn" data-action="social">🤝 인맥 넓히기</button><button class="btn" data-action="politics">🏛️ 관직 활동</button></div><div class="notice" id="result" aria-live="polite"></div><button id="next" class="btn primary" style="width:100%;margin-top:8px;padding:14px">다음 달로 진행 →</button></section>
+<section id="family" class="view"><h2>👪 가족과 가솔</h2><p class="small">시간이 흐르면 가족과 가솔의 삶도 함께 변합니다.</p><div class="cards" id="people"></div></section>
+<section id="estate" class="view"><h2>🌾 영지와 건설</h2><div class="small">건설한 시설은 본당의 풍경과 월간 수입에 반영됩니다.</div><div id="buildings"></div></section>
+<section id="rivals" class="view"><h2>⚔️ 경쟁 가문</h2><p class="small">경쟁 가문은 매달 독립적으로 성장하고 때로는 당신에게 영향을 줍니다.</p><div id="rivalList"></div></section>
+</main>
+<aside class="panel right"><h2>🎯 가문 목표</h2><div id="quests"></div><h3>📜 가문의 연대기</h3><div id="log"></div></aside>
+</div><div class="foot">본 프리뷰는 기존 v17-2 본편을 변경하지 않는 독립 게임성 실험입니다. 진행 정보는 이 브라우저에만 저장됩니다.</div>
+<script>
+const KEY="wangjo-dawn-gameplay-v19";
+const initial=()=>({year:1394,month:1,ap:1,money:350,fame:20,study:15,power:8,level:0,buildings:[],quests:[],family:[{name:"김도윤",role:"가주",age:24,icon:"🧑🏻‍🎓"},{name:"한소연",role:"배우자",age:22,icon:"👩🏻"}],rivals:[{name:"이씨 가문",power:23,relation:-12},{name:"박씨 가문",power:16,relation:5},{name:"최씨 가문",power:11,relation:0}],log:["1394년 정월: 몰락한 가문의 새 역사가 시작되었다."],result:"가문의 첫걸음을 정해보세요.",turns:0});
+let s;try{s=JSON.parse(localStorage.getItem(KEY))||initial()}catch(e){s=initial()}
+const $=x=>document.getElementById(x),fmt=n=>Math.round(n).toLocaleString("ko-KR");
+const questDefs=[{id:"first",title:"첫 500냥 모으기",check:s=>s.money>=500,reward:80},{id:"scholar",title:"학문 40 달성",check:s=>s.study>=40,reward:120},{id:"house",title:"가문 저택 증축",check:s=>s.buildings.includes("annex"),reward:150},{id:"honor",title:"가문 명성 70 달성",check:s=>s.fame>=70,reward:200},{id:"academy",title:"서당 건립",check:s=>s.buildings.includes("academy"),reward:180}];
+const buildingDefs=[{id:"field",name:"농지",cost:180,income:45,desc:"매달 수확으로 45냥 획득"},{id:"annex",name:"가문 별채",cost:420,income:0,desc:"가문의 위세를 드러내는 별채 · 명성 +15"},{id:"academy",name:"서당",cost:350,income:0,desc:"매달 학문 +2 · 명성 +10"},{id:"market",name:"상점",cost:600,income:95,desc:"매달 상업 수입 95냥"}];
+function save(){localStorage.setItem(KEY,JSON.stringify(s))}
+function note(t){s.log.unshift(s.year+"년 "+s.month+"월: "+t);s.log=s.log.slice(0,30)}
+function rewards(){for(const q of questDefs){if(!s.quests.includes(q.id)&&q.check(s)){s.quests.push(q.id);s.money+=q.reward;note("🏆 목표 달성 — "+q.title+" (보상 "+q.reward+"냥)");s.result="🏆 "+q.title+" 목표 달성! "+q.reward+"냥을 받았습니다."}}}
+function render(){rewards();$("date").textContent=s.year+"년 "+s.month+"월 · 태조 "+(s.year-1391)+"년";["money","fame","study","power"].forEach(x=>$(x).textContent=fmt(s[x])+(x==="money"?"냥":""));$("ap").textContent="남은 행동 "+s.ap+" / 1";$("apbar").style.width=s.ap*100+"%";
+$("summary").textContent=s.buildings.length?"건설 시설 "+s.buildings.length+"개 · 새로운 시대를 준비하는 가문":"가문의 터전은 작지만, 앞으로 펼쳐질 길은 무궁합니다.";
+$("houseLabel").textContent=s.buildings.includes("annex")?"번성하는 기와 저택":"김씨 가문 · 소박한 한옥";$("annex").hidden=!s.buildings.includes("annex");$("academy").hidden=!s.buildings.includes("academy");
+$("story").textContent=s.power<20?"📜 조정에서 입지를 다질 때입니다. 이씨 가문이 세력을 넓히고 있습니다.":s.fame>=70?"📜 조정에 김씨 가문의 이름이 알려지고 있습니다. 경쟁 가문들의 시선이 쏠립니다.":"📜 집안의 위세가 조금씩 살아나고 있습니다. 다음 선택이 중요합니다.";
+$("result").textContent=s.result;
+document.querySelectorAll("[data-action]").forEach(b=>b.disabled=s.ap<=0);
+$("quests").innerHTML=questDefs.map(q=>'<div class="quest '+(s.quests.includes(q.id)?"done":"")+'"><div class="row"><strong>'+(s.quests.includes(q.id)?"✅ ":"○ ")+q.title+'</strong><span class="tag">+'+q.reward+'냥</span></div></div>').join("");
+$("log").innerHTML=s.log.slice(0,8).map(x=>'<div class="feed">'+x.replace(/</g,"&lt;")+'</div>').join("");
+$("people").innerHTML=s.family.map(p=>'<div class="person"><div class="avatar">'+p.icon+'</div><b>'+p.name+'</b><div class="small">'+p.role+' · '+p.age+'세</div></div>').join("");
+$("buildings").innerHTML=buildingDefs.map(b=>'<div class="item"><div class="row"><div><b>'+b.name+'</b><div class="small">'+b.desc+'</div></div><button class="btn" data-build="'+b.id+'" '+(s.buildings.includes(b.id)||s.money<b.cost||!s.ap?'disabled':'')+'>'+(s.buildings.includes(b.id)?"완공":b.cost+"냥")+'</button></div></div>').join("");
+$("rivalList").innerHTML=s.rivals.map(r=>'<div class="item"><div class="row"><strong>'+r.name+'</strong><span class="pill">세력 '+r.power+'</span></div><div class="small">관계 '+r.relation+' · '+(r.relation<0?"경계 중":r.relation>10?"우호적":"중립")+'</div><div class="progress"><i style="width:'+Math.min(100,r.power)+'%"></i></div></div>').join("");
+save()}
+function act(type){if(s.ap<=0)return;const options={study:()=>{s.study+=7;s.fame+=2;return"학문을 연마하여 학문 +7, 명성 +2"},work:()=>{s.money+=110;s.fame+=1;return"살림을 돌보아 재산 +110냥"},social:()=>{s.fame+=9;s.power+=3;return"인맥을 넓혀 명성 +9, 세력 +3"},politics:()=>{s.power+=7;s.fame+=4;s.money=Math.max(0,s.money-30);return"조정에 나아가 세력 +7, 명성 +4 (비용 30냥)"}};s.result=options[type]();s.ap=0;note(s.result);render()}
+document.querySelectorAll("[data-action]").forEach(b=>b.onclick=()=>act(b.dataset.action));
+$("next").onclick=()=>{s.month++;s.turns++;if(s.month>12){s.month=1;s.year++;s.family.forEach(p=>p.age++)}s.ap=1;
+let income=s.buildings.reduce((v,id)=>v+(buildingDefs.find(b=>b.id===id)?.income||0),0);s.money+=income;if(s.buildings.includes("academy"))s.study+=2;
+for(const r of s.rivals){r.power+=Math.floor(Math.random()*4);if(Math.random()<.17)r.relation+=Math.floor(Math.random()*7)-3}
+let events=[()=>{s.money+=55;return"장터가 활기를 띠어 55냥의 이익을 얻었습니다."},()=>{s.fame+=4;return"이웃 마을에 선행이 알려져 명성 +4."},()=>{s.money=Math.max(0,s.money-45);return"흉작으로 곡식 값이 올라 45냥을 지출했습니다."},()=>{s.study+=3;return"낡은 서책을 구해 학문 +3."},()=>{s.power+=2;return"조정의 관리가 가문을 방문하여 세력 +2."}];
+if(s.turns%2===0){let msg=events[Math.floor(Math.random()*events.length)]();note("사건 — "+msg);s.result=msg}else{s.result=income?"영지에서 "+income+"냥의 수입이 들어왔습니다.":"새로운 달이 밝았습니다."}
+if(s.turns%4===0){let r=s.rivals[0];r.power+=5;note("⚔️ "+r.name+"이 관직 경쟁에서 입지를 강화했습니다.");if(r.power>s.power+20){s.fame=Math.max(0,s.fame-3);s.result="이씨 가문의 세력이 앞서면서 가문 명성 -3. 다음 행동에 신중해야 합니다."}}
+if(s.turns===12){s.family.push({name:"김연우",role:"자녀",age:0,icon:"👶"});note("새로운 가족 김연우가 태어났습니다.")}
+render()};
+document.addEventListener("click",e=>{let b=e.target.closest("[data-page],[data-build]");if(!b)return;
+if(b.dataset.page){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===b.dataset.page));document.querySelectorAll("[data-page]").forEach(v=>v.classList.toggle("active",v===b))}
+if(b.dataset.build){const build=buildingDefs.find(x=>x.id===b.dataset.build);if(!build||s.ap<=0||s.money<build.cost||s.buildings.includes(build.id))return;s.money-=build.cost;s.ap=0;s.buildings.push(build.id);if(build.id==="annex")s.fame+=15;if(build.id==="academy")s.fame+=10;note("🏠 "+build.name+" 건설 완료");s.result=build.name+" 건설을 마쳤습니다.";render()}});
+$("reset").onclick=()=>{if(confirm("이 프리뷰의 저장 기록을 지우고 새로 시작할까요?")){s=initial();render()}};
+render();
+</script></body></html>
