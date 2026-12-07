@@ -312,7 +312,7 @@ const nextV1=nextMonth;nextMonth=function(){
  nextV1();
  if(s.action===1){rivalAmbitions();refresh()}
  // Consequences take precedence; never stack modal events.
- if(!s.dialog&&s.turns>0&&s.turns%6===0){
+ if(!s.dialog&&s.turns>0&&s.turns%4===0){
  let idx=s.family.some(p=>p.id==="guest"&&s.bonds.guest>=60)?1:s.bonds.spouse>=60?0:-1;
  if(idx>=0&&!s.v2History.includes(idx)){
  s.v2History.push(idx);const event=personalEvents[idx];showEvent({...event,id:"person-"+idx},"event")
