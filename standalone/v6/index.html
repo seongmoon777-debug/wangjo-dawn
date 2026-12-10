@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111d22">
+<title>가문의 서 6.0 — 조선 가문 경영 전략게임</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+:root{--night:#101b20;--nav:#142429;--slate:#1e3034;--slate2:#2a4042;--mist:#dfdfd1;--white:#f6f1e5;--gold:#ddbb79;--gold2:#f2d99e;--muted:#a0afa9;--line:#405559;--danger:#d78877;--ok:#b5cd9c;--serif:"Noto Serif KR",Georgia,serif;--sans:"Noto Sans KR",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--white);font-family:var(--sans);background:#101c20;font-size:14px;-webkit-font-smoothing:antialiased}button{color:inherit;font:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}button:disabled{cursor:not-allowed;opacity:.35}svg{display:block}small,.muted{color:var(--muted)}a{color:inherit;text-decoration:none}
+.shell{min-height:100vh;display:grid;grid-template-columns:228px minmax(0,1fr)}
+.sidebar{background:linear-gradient(180deg,#1b2c31,#111f24);border-right:1px solid #3d5151;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:27px 18px 17px;z-index:5}
+.brand-kicker{font-size:10px;letter-spacing:5px;color:#c9b581}.brand-title{font:700 31px/1.45 var(--serif);letter-spacing:-2px;margin:9px 0 2px}.brand-sub{font-size:10px;letter-spacing:1px;color:#93a5a3}
+.nav-title{font-size:10px;color:#819696;letter-spacing:2px;margin:38px 12px 13px}.nav{display:grid;gap:5px}.nav button{width:100%;text-align:left;display:flex;align-items:center;gap:12px;border:1px solid transparent;background:none;color:#a6b7b3;padding:12px 13px;border-radius:8px;transition:.15s}.nav button:hover{background:#2a3e40;color:#e5dfcb}.nav button.active{background:#334a48;border-color:#596b62;color:#f6dfab}.nav svg{width:17px;height:17px;stroke-width:1.5}.side-bottom{margin-top:auto;border-top:1px solid #41514e;padding:16px 10px 3px}.side-bottom .small-legend{font-size:11px;line-height:1.85;color:#9caaa4}
+.main{min-width:0;max-width:1620px;width:100%;margin:auto}
+.topbar{min-height:75px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 34px;border-bottom:1px solid #3b504e;background:#17282c}
+.eyebrow{font-size:10px;letter-spacing:2px;color:#c5b688}.date{font:600 19px var(--serif);margin-top:4px}.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tag{font-size:11px;color:#d8d6ba;border:1px solid #4d655d;background:#263b39;padding:7px 12px;border-radius:30px}
+.ghost{background:transparent;border:1px solid #566a65;border-radius:7px;padding:9px 13px;color:#d0d6c8}.ghost:hover{background:#314744}.primary{background:linear-gradient(135deg,#e6c787,#b98e50);border:1px solid #e8c989;color:#172225;padding:11px 20px;border-radius:7px;font-weight:700;box-shadow:0 5px 24px #b89c4c25}.primary:hover:not(:disabled){filter:brightness(1.12)}
+.content{padding:27px 34px 45px}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-bottom:18px}.kicker{font-size:10px;letter-spacing:2.5px;color:#bba36d;margin-bottom:7px}h1,h2,h3,p{margin-top:0}h1{font:600 29px var(--serif);letter-spacing:-1px;margin:0}h2{font:600 20px var(--serif);margin:0}h3{font:600 16px var(--serif);margin:0}.desc{font-size:12px;color:#a7b4ae;margin-top:7px}
+.dashboard{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(285px,1fr);gap:16px;align-items:stretch}.card{background:#213337;border:1px solid #405755;border-radius:11px;overflow:hidden}.cardpad{padding:20px}.cardhead{padding:16px 18px;border-bottom:1px solid #3d5350;display:flex;align-items:center;justify-content:space-between;gap:8px}.cardhead strong{font:600 15px var(--serif)}.tiny{font-size:10px;color:#9eaca6}.gold{color:var(--gold2)}
+.estate{height:365px;position:relative;overflow:hidden;background:linear-gradient(#8b9c90 0%,#b3ac8d 60%,#7b8870 60%,#62775f 100%)}
+.estate:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 65px #101d1c80;background:linear-gradient(180deg,#223b3855,transparent 30%,transparent 65%,#162c2990)}
+.estate svg{width:100%;height:100%}.estate-head{position:absolute;z-index:2;top:18px;left:21px;background:#1c3330ce;border:1px solid #a1a38780;padding:10px 14px;border-radius:5px;backdrop-filter:blur(5px)}.estate-head b{font:600 18px var(--serif);display:block}.estate-head span{font-size:11px;color:#d8d3bb}
+.estate-footer{position:absolute;z-index:2;bottom:17px;left:20px;right:20px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.estate-footer .level{background:#162c2bbd;padding:9px 13px;border:1px solid #83948a80;border-radius:5px;font-size:11px}.level b{color:#f3d18d}
+.estate-footer button{background:#e4cfaa;color:#1f322e;border:0;padding:10px 14px;border-radius:5px;font-weight:700;font-size:12px}
+.stat-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #52615b}.stat{padding:14px 13px;border-right:1px solid #4b5c56;background:#1c3032}.stat:last-child{border:0}.stat .label{color:#aebeb3;font-size:11px}.stat .val{font-size:20px;font-weight:600;margin:4px 0 1px;font-variant-numeric:tabular-nums}.stat .hint{font-size:10px;color:#b9ac81}
+.next-card{display:flex;flex-direction:column}.divider{height:1px;background:#405451;margin:14px 0}.narrative{font:400 15px/1.9 var(--serif);color:#e9e3d3}.narrative::first-letter{font-size:22px;color:#eac77f}.paper-tag{display:inline-block;color:#e6d09a;font-size:10px;letter-spacing:1px;border-bottom:1px solid #9d8f68;padding-bottom:5px;margin-bottom:12px}.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.action{border:1px solid #5a6d61;border-radius:7px;background:#2a403e;text-align:left;padding:12px 10px;min-height:72px}.action:hover:not(:disabled){background:#3f5c50;border-color:#c2aa71}.action b{font-size:13px;display:block}.action span{font-size:10px;display:block;margin-top:6px;color:#aebdb3}.action small{color:#e3c88d}.turn-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.turn-pips{display:flex;gap:4px}.pip{width:22px;height:5px;border-radius:10px;background:#52645e}.pip.on{background:#deb970}
+.lower-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,1fr);gap:16px;margin-top:16px}.mission{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #3e514e}.mission:last-child{border:0}.mission-icon{width:33px;height:33px;border:1px solid #657869;color:#d2b578;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);flex-shrink:0}.mission-main{flex:1;min-width:0}.mission-title{font-size:12px;font-weight:600}.mission-detail{color:#a7b6a9;font-size:11px;margin-top:4px}.mission-reward{font-size:11px;color:#e9c980;white-space:nowrap}.done .mission-title{text-decoration:line-through;opacity:.62}
+.news{padding:10px 0;border-bottom:1px solid #3d504d;font:400 12px/1.75 var(--serif)}.news:last-child{border:0}.news time{font:400 10px var(--sans);color:#c0ac78;display:block;margin-bottom:3px}
+.view{display:none}.view.active{display:block}.roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.character{background:linear-gradient(150deg,#2d4545,#1e3135);border:1px solid #52645c;border-radius:10px;overflow:hidden}.character-art{height:145px;position:relative;background:radial-gradient(circle at center 40%,#667f70,#293f42 64%);overflow:hidden}.character-art svg{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:145px;height:150px}.character-info{padding:14px}.character-name{font:600 19px var(--serif)}.character-role{font-size:11px;color:#d9b77d;margin:5px 0 9px}.character-desc{font-size:11px;color:#a4b6ae;line-height:1.7}
+.rival-card{padding:19px;border:1px solid #4d625a;background:#22363a;border-radius:10px;display:flex;align-items:center;gap:17px;margin-bottom:12px}.rival-symbol{width:66px;height:77px;border:1px solid #af956a;background:linear-gradient(145deg,#566758,#263635);display:grid;place-items:center;font:700 32px var(--serif);color:#ead69e;flex-shrink:0}.rival-body{flex:1}.rival-name{font:600 20px var(--serif)}.rival-desc{color:#aab9ae;font-size:11px;margin:7px 0}.meter{height:5px;background:#142327;border-radius:6px;overflow:hidden;margin:9px 0}.meter i{display:block;height:100%;background:linear-gradient(90deg,#779e87,#d4bf7e)}.rival-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.rival-actions button{padding:7px 10px;font-size:11px}.holdings{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}.holding{padding:17px;background:#23373a;border:1px solid #4e625b;border-radius:9px;min-height:180px;display:flex;flex-direction:column}.holding .symbol{font:700 37px var(--serif);color:#c8ad72;opacity:.75}.holding h3{margin:9px 0 6px}.holding p{font-size:11px;color:#aabbb1;line-height:1.7}.holding button{margin-top:auto}.holding.owned{border-color:#ac9563;background:#30463f}
+.timeline{max-width:750px;border-left:1px solid #8c865e;margin-left:7px;padding-left:24px}.entry{position:relative;padding-bottom:23px}.entry:before{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:#d3b478;left:-29px;top:6px}.entry time{font-size:11px;color:#c8b481}.entry p{font:400 13px/1.75 var(--serif);margin:7px 0}
+.overlay{position:fixed;inset:0;background:#081316d9;display:none;align-items:center;justify-content:center;padding:18px;z-index:15;backdrop-filter:blur(7px)}.overlay.open{display:flex}
+.dialog{width:min(590px,100%);border:1px solid #b79c69;background:linear-gradient(155deg,#344844,#1b2d31 80%);border-radius:10px;box-shadow:0 25px 100px #000b;position:relative;overflow:hidden}.dialog:before{content:"";height:4px;display:block;background:linear-gradient(90deg,#876637,#e3c58b,#876637)}.dialog-inner{padding:30px}.dialog .eyebrow{color:#d6bd87}.dialog h2{font:700 26px var(--serif);margin:10px 0 17px}.dialog p{font:400 15px/2 var(--serif);color:#e3dfd3}.dialog .choices{display:grid;gap:9px;margin-top:22px}.choice{border:1px solid #6b8173;background:#2b4140;padding:13px 15px;text-align:left;border-radius:6px}.choice:hover:not(:disabled){background:#445c4f;border-color:#c7ac77}.choice b{display:block;color:#f2e2bd;font-size:13px}.choice span{display:block;font-size:11px;color:#aebeb2;margin-top:5px}
+.start-overlay{z-index:20}.start-screen{width:min(680px,100%);text-align:center;padding:43px 34px;border:1px solid #9a8660;background:linear-gradient(#182b2bdc,#122122ed),radial-gradient(circle at 50% 40%,#4b6454,#17282b);box-shadow:0 25px 85px #000b}.start-screen .seal{width:70px;height:70px;border:2px solid #e6be7a;color:#d8ae68;margin:0 auto 20px;display:grid;place-items:center;font:700 33px var(--serif);border-radius:50%}.start-screen h2{font:700 42px var(--serif);letter-spacing:5px}.start-screen p{font:400 14px/2 var(--serif);color:#c3cec2;margin:18px 0 25px}.start-screen .primary{min-width:220px;padding:14px}.start-screen .hint{font-size:11px;color:#9eb2a8;margin-top:15px}
+.toast{position:fixed;right:25px;bottom:25px;max-width:350px;padding:14px 19px;background:#d4b67c;color:#1f2a29;box-shadow:0 8px 34px #0006;border-radius:7px;font-size:13px;font-weight:600;display:none;z-index:16}
+.mobile-bar{display:none}.accent{color:#d9bc80}
+@media(max-width:1150px){.shell{grid-template-columns:180px minmax(0,1fr)}.sidebar{padding:22px 10px}.content{padding:22px}.topbar{padding:14px 22px}.dashboard{grid-template-columns:minmax(0,1fr)}.lower-grid{grid-template-columns:1fr 1fr}.estate{height:325px}}
+@media(max-width:760px){.shell{display:block;padding-bottom:65px}.sidebar{display:none}.mobile-bar{display:flex;position:fixed;bottom:0;left:0;right:0;height:64px;background:#17292c;border-top:1px solid #52625b;z-index:10;justify-content:space-around;align-items:stretch}.mobile-bar button{background:none;border:0;color:#b7c5b8;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px}.mobile-bar button.active{color:#eccd89;background:#2a403d}.mobile-bar svg{width:20px;height:20px}.topbar{padding:11px 14px;gap:8px}.date{font-size:15px}.top-actions .tag{display:none}.top-actions .ghost{font-size:10px;padding:8px}.top-actions .primary{padding:9px 12px;font-size:12px}.content{padding:17px 12px}.section-head{align-items:flex-start}.section-head h1{font-size:24px}.lower-grid{grid-template-columns:1fr}.estate{height:290px}.stat .val{font-size:16px}.stat{padding:10px 7px}.stat .label,.stat .hint{font-size:9px}.dialog-inner{padding:23px}.dialog h2{font-size:23px}.start-screen h2{font-size:31px}.rival-card{gap:12px;padding:13px}.rival-symbol{width:46px;height:60px;font-size:23px}}
+
+/* v2: illustration treatment and seasonal living environment */
+.estate{isolation:isolate;transition:filter 1.2s ease}
+.estate:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;transition:background 1.3s ease}
+.estate.season-winter:before{background:linear-gradient(145deg,#cfdae743,#d5e1e725)}
+.estate.season-autumn:before{background:linear-gradient(130deg,#ba713823,#d3a34d29)}
+.estate.season-summer:before{background:linear-gradient(125deg,#2056441f,#24492930)}
+.estate.season-spring:before{background:linear-gradient(120deg,#9ac79a1c,#f1dcab13)}
+.estate-scene-animation{position:absolute;z-index:2;inset:0;overflow:hidden;pointer-events:none}
+.estate-cloud{position:absolute;top:70px;left:-150px;width:140px;height:28px;border-radius:80px;background:#edf1e069;filter:blur(7px);animation:drift 48s linear infinite}
+.estate-cloud:before{content:"";position:absolute;top:-13px;left:35px;width:75px;height:41px;border-radius:50%;background:#edf1e069}
+.estate-cloud.second{top:130px;opacity:.55;animation-duration:72s;animation-delay:-25s}
+.estate-fall{position:absolute;left:50%;top:-15px;font-size:18px;color:#e8dbb9;opacity:.8;animation:fall 12s linear infinite;white-space:nowrap}
+.estate-fall.two{left:75%;animation-delay:-5s;animation-duration:16s}
+.estate-fall.three{left:23%;animation-delay:-9s;animation-duration:19s}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(1250px)}}
+@keyframes fall{from{transform:translate(0,-20px) rotate(0);opacity:0}10%{opacity:.8}90%{opacity:.75}to{transform:translate(90px,480px) rotate(340deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.estate-cloud,.estate-fall{animation:none;display:none}}
+.family-section-title{margin:22px 0 12px;font:600 17px var(--serif);color:#e3c997}
+.bond-section{padding:17px 19px;background:#1f3436;border:1px solid #54695e;border-radius:10px;margin-top:22px}
+.bond-item{padding:13px 0;border-bottom:1px solid #465850}
+.bond-item:last-child{border-bottom:0}
+.bond-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bond-name{font:600 14px var(--serif)}
+.bond-badge{font-size:10px;color:#d5c397}
+.bond-detail{font-size:11px;line-height:1.7;color:#aebcb1;margin:7px 0}
+.bond-actions{display:flex;gap:7px;flex-wrap:wrap}
+.bond-actions button{font-size:11px;padding:7px 10px}
+.character-art{background:radial-gradient(ellipse at 50% 60%,#708578,#2e4443 72%);height:175px}
+.character-art:before{content:"";position:absolute;inset:9px 20px 0;border:1px solid #c8b58b45;border-radius:70px 70px 0 0}
+.character-art svg{height:170px;width:170px}
+.character-art:after{content:"";position:absolute;inset:auto 0 0;height:17px;background:linear-gradient(0deg,#182f32a8,transparent)}
+.character-meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.character-meta span{border:1px solid #65796d;border-radius:4px;color:#d0c7a6;padding:4px 7px;font-size:10px}
+.politics-ticker{border:1px solid #806e4d;background:linear-gradient(100deg,#293e3c,#1d302f);border-radius:8px;padding:15px 18px;margin-bottom:16px}
+.politics-ticker strong{font:600 15px var(--serif);color:#efdaab}
+.politics-ticker p{font-size:12px;line-height:1.8;color:#bec8b9;margin:6px 0 0}
+.npc-agenda{display:flex;align-items:center;gap:8px;margin-top:10px;color:#e5c894;font-size:11px}
+.npc-agenda:before{content:"";width:6px;height:6px;background:#d6b878;border-radius:50%}
+
+
+/* V3: high-information compact strategic command center */
+:root{--tight:#223236}
+.content{padding:17px 22px 34px}.topbar{min-height:58px;padding:9px 22px}.section-head{margin-bottom:11px}.section-head h1{font-size:23px}.section-head .desc{margin-top:4px}.kicker{margin-bottom:3px}.dashboard{grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);gap:10px}.card{border-radius:6px}.cardpad{padding:13px}.cardhead{padding:11px 13px}.estate{height:266px}.estate-head{top:12px;left:12px;padding:7px 10px}.estate-head b{font-size:15px}.estate-footer{bottom:11px;left:12px;right:12px}.estate-footer .level{padding:6px 9px}.estate-footer button{padding:7px 10px}.stat{padding:8px 10px}.stat .val{font-size:18px;margin:1px 0}.narrative{font-size:13px;line-height:1.65}.divider{margin:9px 0}.paper-tag{margin-bottom:8px}.action{padding:8px;min-height:57px}.action span{margin-top:3px}.turn-row{margin-bottom:8px}.lower-grid{margin-top:10px;gap:10px}.mission{padding:9px 0}.mission-icon{width:26px;height:26px}.news{padding:7px 0;font-size:11px}
+.intel-bar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:#52625a;border:1px solid #52625a;border-radius:6px;overflow:hidden;margin:0 0 10px}
+.intel{background:#243639;min-height:62px;padding:10px 12px}.intel .heading{display:block;font-size:10px;color:#a9b8ad;white-space:nowrap}.intel .data{display:block;font-weight:600;font-size:17px;font-variant-numeric:tabular-nums;margin-top:3px;color:#efe1c1}.intel .sub{display:block;font-size:10px;color:#a5ae9b;margin-top:1px}
+.command-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
+.mini-panel{background:#203236;border:1px solid #445b55;border-radius:6px;min-width:0}
+.mini-head{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid #40544e;gap:6px}
+.mini-head strong{font:600 13px var(--serif);color:#eee0be}.mini-head span{font-size:10px;color:#aeb8a9}
+.mini-body{padding:9px 12px}.mini-row{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #384c48;padding:7px 0;font-size:11px}.mini-row:last-child{border:0}.mini-row b{font-size:11px;font-weight:600;color:#e3d5b0}.mini-row .secondary{font-size:10px;color:#aab9af}.mini-row .danger{color:#db9c84}.mini-row .good{color:#bcd5a1}
+.mini-gauge{background:#101f22;height:3px;margin-top:5px;border-radius:4px;overflow:hidden}.mini-gauge i{background:#bbac7b;display:block;height:100%}
+.record-chip{display:inline-flex;gap:6px;align-items:center;background:#2d433f;border:1px solid #56695d;border-radius:4px;font-size:10px;padding:3px 6px;color:#e5d2a8}
+.info-action{border:1px solid #62796a;border-radius:4px;background:#304a42;color:#e7d4a9;font-size:10px;padding:4px 7px}.info-action:hover{background:#446150}
+.summary-crawl{display:flex;align-items:center;gap:11px;padding:8px 11px;background:#1c3033;border:1px solid #43574f;border-radius:5px;font-size:11px;color:#c6d0bf;margin-top:10px;overflow:hidden}.summary-crawl strong{color:#e7ca8e;white-space:nowrap}.summary-crawl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sidebar{padding-top:18px}.brand-title{font-size:27px}.nav-title{margin-top:25px}
+@media(min-width:1450px){.command-grid{grid-template-columns:1.1fr 1fr 1fr 1fr}.command-grid .mission-mini{display:block}}
+@media(max-width:1350px){.command-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.intel-bar{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:1050px){.dashboard{grid-template-columns:1fr}.estate{height:300px}.command-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.content{padding:11px 9px 28px}.topbar{padding:9px}.section-head{margin:5px 3px 11px}.section-head h1{font-size:21px}.estate{height:235px}.intel-bar{grid-template-columns:repeat(3,minmax(0,1fr));gap:1px}.intel{padding:7px 9px;min-height:52px}.intel .data{font-size:14px}.intel .heading{font-size:9px}.command-grid{grid-template-columns:1fr}.lower-grid{grid-template-columns:1fr}.mini-row{font-size:11px}.cardpad{padding:12px}.stat .val{font-size:15px}}
+
+/* V4 lineage & career */
+.dynasty-layout{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(290px,1fr);gap:12px}.family-tree{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;padding:10px;background:#18292e;border:1px solid #40564f;border-radius:6px}
+.tree-node{border:1px solid #607365;background:linear-gradient(135deg,#2f4945,#263939);padding:12px;border-radius:6px;min-height:135px}.tree-node.head{border-color:#d4bb7c;background:linear-gradient(130deg,#465640,#263d3c)}.tree-node.heir{box-shadow:inset 0 0 0 1px #d4b778}.tree-node .han{font:700 24px var(--serif);color:#ecd19b;float:right}.tree-node .who{font:700 16px var(--serif);margin-bottom:7px}.tree-node .meta{font-size:11px;color:#b5c6b7;line-height:1.8}.tree-node .traits{font-size:10px;color:#e5c78c;margin-top:6px}
+.career-step{padding:11px 12px;border-left:2px solid #5a6b5c;position:relative;background:#1a2c30;border-bottom:1px solid #3c514c}.career-step:before{content:"";position:absolute;left:-5px;top:17px;width:8px;height:8px;border-radius:50%;background:#718173}.career-step.current{background:#344c45;border-left-color:#e9cc90}.career-step.current:before,.career-step.passed:before{background:#e4c484}.career-step b{display:block;font-size:12px}.career-step span{display:block;font-size:10px;color:#a8bbb0;margin-top:4px}.timeline-note{font-size:11px;line-height:1.7;color:#c9b68a;background:#2d3f39;padding:8px 10px;border:1px solid #4d6257;margin-top:12px;border-radius:5px}
+.heir-option{border:1px solid #627466;background:#2a413e;border-radius:5px;margin:4px 5px 4px 0;padding:7px 11px;font-size:11px}.heir-option:hover:not(:disabled){border-color:#dfbf82}
+.marriage-row{display:grid;grid-template-columns:minmax(110px,.7fr) 1fr auto;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid #455953}.marriage-row:last-child{border:0}.marriage-row .desc{margin:0}
+.stat-details{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:12px}.stat-details span{font-size:10px;background:#1d3031;border:1px solid #52695e;padding:5px 6px;border-radius:3px;color:#d4ccb3}
+@media(max-width:1000px){.dynasty-layout{grid-template-columns:1fr}}
+@media(max-width:760px){.marriage-row{grid-template-columns:1fr}.family-tree{grid-template-columns:repeat(2,minmax(0,1fr))}.stat-details{grid-template-columns:1fr 1fr}.mobile-bar button{font-size:9px}}
+
+/* V5 long-game balancing and dynastic chronicle */
+.economy-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#526658;border:1px solid #526658;border-radius:5px;overflow:hidden;margin-bottom:10px}
+.economy-strip>div{background:#1e3133;padding:9px 12px;min-height:49px}.economy-strip small{display:block;font-size:10px}.economy-strip b{display:block;font-size:13px;margin-top:2px;color:#edd2a0}
+.dynasty-tip{font-size:11px;line-height:1.75;color:#c7c8ac;background:#293d3b;border:1px solid #657561;padding:10px 12px;margin:9px 0;border-radius:4px}
+@media(max-width:760px){.economy-strip{grid-template-columns:repeat(2,1fr)}}
+
+/* V6 idle manor module */
+.auto-console{display:flex;align-items:center;flex-wrap:wrap;gap:7px;padding:9px 12px;border-radius:6px;background:#233b38;border:1px solid #526f61;margin:0 0 10px}
+.auto-console .auto-tag{font:600 12px var(--serif);color:#e4c78e;margin-right:6px}
+.auto-console .auto-state{font-size:11px;color:#c7d7ba;margin-right:auto}
+.auto-console button{border:1px solid #748a78;background:#344e43;color:#e9dfc6;padding:7px 12px;font-size:11px;border-radius:4px}
+.auto-console button:hover:not(:disabled){background:#506d56}
+.auto-console button.running{background:#6f674a;border-color:#e5c181}
+.auto-console .auto-config{font-size:10px;color:#b3c6b5;flex-basis:100%}
+.idle-log{border:1px solid #746d4c;background:#2e3c36;color:#e5d9b5;border-radius:5px;padding:9px 11px;font-size:11px;line-height:1.8;margin:0 0 10px;display:none}
+.idle-log.visible{display:block}.idle-log b{color:#f3d28e}
+@media(max-width:760px){.auto-console{padding:8px;gap:5px}.auto-console button{padding:7px 9px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand-kicker">DYNASTY CHRONICLE</div>
+  <div class="brand-title">가문의 서</div>
+  <div class="brand-sub">A HOUSE THROUGH THE AGES · 6.0</div>
+  <div class="nav-title">가문 운영</div>
+  <nav class="nav" id="desktopNav">
+    <button class="active" data-tab="court"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 10 12 3l9 7M5 9v12h14V9M9 21v-8h6v8"/></svg>가문 본당</button>
+    <button data-tab="family"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M17 10a3 3 0 1 0-1-6M18 14c2 1 3 3 3 6"/></svg>가족과 인재</button>
+    <button data-tab="estate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-7h6v7M3 10h18"/></svg>영지 경영</button>
+    <button data-tab="politics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-7 10 7H2Z"/></svg>정치와 외교</button>
+    <button data-tab="dynasty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v18M6 8l6-5 6 5M3 21h18M5 11h14M7 11v10M17 11v10"/></svg>가계도와 관직</button><button data-tab="dynasty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v18M6 8l6-5 6 5M3 21h18M5 11h14M7 11v10M17 11v10"/></svg>가문</button><button data-tab="chronicle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 5h16M4 12h16M4 19h16M7 3v18"/></svg>가문 연대기</button>
+  </nav>
+  <div class="side-bottom"><div class="eyebrow">역사는 선택을 기억한다</div><p class="small-legend">한양에서 시작된 한 가문의 이름.<br>재산을 쌓고, 인연을 맺고,<br>다음 세대에 무엇을 남길 것인가.</p><div class="tiny">Standalone · Prototype 6.0</div></div>
+</aside>
+<main class="main">
+<header class="topbar">
+  <div><div class="eyebrow" id="era">조선 초기 · 한성부</div><div class="date" id="calendar">태조 3년 · 정월</div></div>
+  <div class="top-actions"><span class="tag" id="generation">제1대 가주</span><button class="ghost" id="reset" title="저장된 게임을 새로 시작합니다">새로 시작</button><button class="primary" id="nextBtn">다음 달 <span aria-hidden="true">→</span></button></div>
+</header>
+<div class="content">
+<section class="view active" id="court">
+  <div class="section-head"><div><div class="kicker">THE HOUSE OF KIM</div><h1>김씨 가문의 본당</h1><div class="desc">고려의 끝자락을 지나, 새로운 왕조에 뿌리내리는 집안</div></div><div class="tag" id="houseRank">몰락한 사족</div></div>
+  <div class="auto-console" id="autoConsole">
+<span class="auto-tag">自動經營 · 자동 경영</span><span class="auto-state" id="autoState">수동 진행 중</span>
+<button id="autoStart" type="button">자동 진행 시작</button><button id="autoStop" type="button" disabled>일시 정지</button><button id="idleClaim" type="button">방치 보상 확인</button>
+<div class="auto-config">1단계: 2초마다 1개월 · 중요 사건 자동 정지 ON · 가솔 자동 업무 ON · 오프라인 수익 최대 12시간 (달력 미진행)</div>
+</div><div class="idle-log" id="idleLog" role="status" aria-live="polite"></div><div class="economy-strip"><div><small>기본 수익 · 俸祿</small><b id="econGross">0냥 / 월</b></div><div><small>가문 유지비</small><b id="econCosts">0냥 / 월</b></div><div><small>다음 납세</small><b id="econTax">12개월 뒤</b></div><div><small>영지 순수익</small><b id="econNet">0냥 / 월</b></div></div><div class="intel-bar" aria-label="가문 경영 핵심 지표">
+<div class="intel"><span class="heading">가문 재정</span><span class="data" id="intelTreasury">350냥</span><span class="sub" id="intelFlow">월 수입 +0</span></div>
+<div class="intel"><span class="heading">집안 식솔</span><span class="data" id="intelFamily">2명</span><span class="sub" id="intelBond">평균 친밀도 52</span></div>
+<div class="intel"><span class="heading">영지 발전</span><span class="data" id="intelEstate">0 / 4</span><span class="sub">운영 시설</span></div>
+<div class="intel"><span class="heading">정치적 영향력</span><span class="data" id="intelInfluence">8</span><span class="sub" id="intelRival">경쟁 세력 최고 27</span></div>
+<div class="intel"><span class="heading">가문의 숙원</span><span class="data" id="intelQuest">0 / 5</span><span class="sub">달성한 숙원</span></div>
+<div class="intel"><span class="heading">다가올 변화</span><span class="data" id="intelPending">0건</span><span class="sub">선택의 후속 사건</span></div>
+</div><div class="dashboard">
+    <div class="card">
+      <div class="estate">
+        <svg viewBox="0 0 960 470" preserveAspectRatio="xMidYMid slice" aria-label="조선 초기 한옥과 산자락이 있는 가문 영지 풍경" role="img">
+          <defs><linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#839f98"/><stop offset="1" stop-color="#c9bfa0"/></linearGradient><linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8e9a73"/><stop offset="1" stop-color="#4e654d"/></linearGradient><linearGradient id="roof" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4b5553"/><stop offset="1" stop-color="#202c31"/></linearGradient><pattern id="tiles" width="18" height="13" patternUnits="userSpaceOnUse"><path d="M0 12q9-11 18 0" stroke="#647270" stroke-width="2" fill="none"/></pattern></defs>
+          <rect width="960" height="470" fill="url(#sky)"/><circle cx="735" cy="84" r="47" fill="#eee0b7" opacity=".7"/>
+          <path d="M0 215 75 155 140 186 242 95 343 196 450 129 538 195 662 107 773 184 860 131 960 201V470H0" fill="#7b9188" opacity=".6"/>
+          <path d="M0 245 100 198 185 225 278 151 395 229 529 182 618 221 757 168 870 236 960 186V470H0" fill="#607e75" opacity=".72"/>
+          <path d="M0 280Q250 232 480 265T960 244V470H0" fill="#68816e"/><path d="M0 315Q210 280 440 307T960 291V470H0" fill="url(#ground)"/>
+          <path d="M0 375Q245 342 510 378T960 359" stroke="#b6ac7c" stroke-width="3" fill="none" opacity=".6"/>
+          <g id="fieldVisual" opacity=".2"><path d="M0 374 235 340l-8 130H0Z" fill="#b0a06f"/><path d="M19 385 217 356M10 408l200-38M2 435l196-45M75 362l-16 108M148 350l-22 120" stroke="#d4c28b" stroke-width="5"/></g>
+          <g id="leftBuilding" opacity=".18"><rect x="90" y="283" width="181" height="95" fill="#cfb48b" stroke="#745b43" stroke-width="8"/><path d="M68 286 112 262l59-54 65 54 56 24Q186 301 68 286" fill="url(#roof)" stroke="#384443" stroke-width="5"/><path d="M89 281h182" stroke="#9d9784" stroke-width="7"/><path d="M131 294v84M181 294v84M232 294v84" stroke="#765e44" stroke-width="7"/></g>
+          <g id="mainBuilding">
+            <rect x="250" y="240" width="450" height="173" fill="#d8c29c" stroke="#765b43" stroke-width="12"/>
+            <path d="M220 245Q254 226 289 209L371 135H576L663 209Q708 232 736 245Q472 263 220 245" fill="url(#roof)" stroke="#343f3e" stroke-width="9"/>
+            <path d="M253 228Q469 248 704 229" stroke="#819087" stroke-width="8" fill="none"/>
+            <path d="M295 220 376 152h190l76 68" fill="url(#tiles)" stroke="#5e6d68" stroke-width="1"/>
+            <rect x="283" y="266" width="383" height="137" fill="#cfc09e"/>
+            <path d="M313 267v136M410 267v136M505 267v136M604 267v136" stroke="#6b543f" stroke-width="13"/>
+            <path d="M315 271h290M315 308h290M315 347h290M353 270v130M458 270v130M555 270v130" stroke="#80735c" stroke-width="4" opacity=".75"/>
+            <rect x="428" y="317" width="60" height="86" fill="#6e5745"/><circle cx="473" cy="360" r="3.5" fill="#bdad78"/>
+            <path d="M245 410h470M269 423h426" stroke="#a29d7e" stroke-width="9"/>
+          </g>
+          <g id="rightBuilding" opacity=".18"><rect x="735" y="289" width="166" height="89" fill="#cfb48b" stroke="#765b43" stroke-width="8"/><path d="M706 287 750 267 787 222h67l56 45 23 20Q817 300 706 287" fill="url(#roof)" stroke="#384443" stroke-width="6"/><path d="M768 294v84M824 294v84M876 294v84" stroke="#765e44" stroke-width="8"/></g>
+          <g fill="#324f42"><path d="M46 376V245" stroke="#574d34" stroke-width="11"/><path d="M43 177q-64 27-28 73-38 33 28 48 80-10 43-50 38-35-43-71" fill="#456950"/><path d="M900 360V246" stroke="#574d34" stroke-width="10"/><path d="M899 198q-53 28-25 62-35 32 25 47 67-18 35-48 30-32-35-61" fill="#486953"/></g>
+        </svg>
+        <div class="estate-scene-animation" id="estateFx" aria-hidden="true"><div class="estate-cloud"></div><div class="estate-cloud second"></div><div class="estate-fall">❧</div><div class="estate-fall two">❧</div><div class="estate-fall three">❧</div></div><div class="estate-head"><span>京畿 · 漢城府</span><b id="estateName">김씨 가옥</b></div>
+        <div class="estate-footer"><div class="level">영지 단계 <b id="estateLevel">01</b> <span id="estateStatus">초기 정착</span></div><button id="goEstate">영지 관리 ↗</button></div>
+      </div>
+      <div class="stat-row"><div class="stat"><div class="label">재산 · 財</div><div class="val" id="money">350</div><div class="hint">냥</div></div><div class="stat"><div class="label">명성 · 名</div><div class="val" id="fame">20</div><div class="hint">평판</div></div><div class="stat"><div class="label">학문 · 學</div><div class="val" id="study">15</div><div class="hint">기량</div></div><div class="stat"><div class="label">세력 · 勢</div><div class="val" id="power">8</div><div class="hint">조정 영향력</div></div></div>
+    </div>
+    <div class="card next-card"><div class="cardhead"><strong>이번 달의 결정</strong><span class="tiny" id="actionCount">행동 1 / 1</span></div><div class="cardpad" style="display:flex;flex:1;flex-direction:column"><div class="paper-tag" id="briefDate">1394년, 봄의 시작</div><div class="narrative" id="brief">고려의 그림자가 채 가시지 않은 한양. 새로운 왕조의 틈에서 김씨 가문은 다시 일어설 길을 찾는다.</div><div class="divider"></div><div class="turn-row"><span class="tiny">이번 달 행동력</span><div class="turn-pips"><i class="pip on" id="actionPip"></i></div></div><div class="btnrow" id="actionButtons">
+    <button class="action" data-action="learn"><b>학문에 전념</b><span>학문 <small>+7</small> · 명성 +1</span></button>
+    <button class="action" data-action="earn"><b>가산을 일구다</b><span>재산 <small>+110냥</small></span></button>
+    <button class="action" data-action="connect"><b>인연을 맺다</b><span>명성 <small>+8</small> · 세력 +3</span></button>
+    <button class="action" data-action="court"><b>조정에 나아가다</b><span>세력 <small>+7</small> · 비용 30냥</span></button>
+    </div><div style="margin-top:auto;padding-top:16px;color:#a7b9b0;font-size:11px;line-height:1.8" id="actionHint">한 달에 한 번 가문의 방향을 결정할 수 있습니다. 사건과 인물의 행동은 시간이 흐르며 이어집니다.</div></div></div>
+  </div>
+  <div class="command-grid">
+<section class="mini-panel"><div class="mini-head"><strong>가문 인물 현황</strong><span id="miniFamilyCount"></span></div><div class="mini-body" id="miniFamily"></div></section>
+<section class="mini-panel"><div class="mini-head"><strong>영지 수지 장부</strong><span id="miniIncome"></span></div><div class="mini-body" id="miniEstate"></div></section>
+<section class="mini-panel"><div class="mini-head"><strong>조정 세력 동향</strong><span>실시간 월별 변동</span></div><div class="mini-body" id="miniPolitics"></div></section>
+<section class="mini-panel mission-mini"><div class="mini-head"><strong>진행 중인 계획</strong><span>전략 현황</span></div><div class="mini-body" id="miniPlans"></div></section>
+</div><div class="summary-crawl"><strong>가문 소식</strong><span id="crawlText">한성부에 김씨 가문이 새로 터를 잡았다.</span></div><div class="lower-grid">
+    <div class="card"><div class="cardhead"><strong>가문의 숙원</strong><span class="tiny" id="missionProgress">0 / 5 달성</span></div><div class="cardpad" id="missions"></div></div>
+    <div class="card"><div class="cardhead"><strong>최근의 소식</strong><button class="ghost" data-tab="chronicle" style="padding:5px 8px;font-size:10px">모두 보기</button></div><div class="cardpad" id="recentNews"></div></div>
+  </div>
+</section>
+<section class="view" id="family"><div class="section-head"><div><div class="kicker">PEOPLE OF THE HOUSE</div><h1>가족과 인재</h1><div class="desc">가문의 운명은 사람과 사람 사이에서 결정된다.</div></div><span class="tag" id="familyCount">2인</span></div><div class="roster" id="familyCards"></div><div class="bond-section"><div class="kicker">PEOPLE & LOYALTY</div><h2>인물 관계와 역할</h2><p class="desc">가솔에게 역할을 맡기거나 대화를 나누면 관계가 달라집니다. 관계가 높을수록 특별한 사건이 열립니다.</p><div id="bondCards"></div></div></section>
+<section class="view" id="estate"><div class="section-head"><div><div class="kicker">LAND & PROSPERITY</div><h1>영지 경영</h1><div class="desc">땅과 건물은 매달 수입을 낳고, 가문의 풍경을 변화시킨다.</div></div><span class="tag" id="monthlyIncome">월 수입 +0냥</span></div><div class="holdings" id="holdings"></div></section>
+<section class="view" id="politics"><div class="section-head"><div><div class="kicker">INTRIGUE & DIPLOMACY</div><h1>정치와 외교</h1><div class="desc">친구와 적은 선택으로 만들어진다. 결정의 대가를 생각하라.</div></div><span class="tag">조정의 세 가문</span></div><div class="politics-ticker" id="politicsTicker"></div><div id="rivalCards"></div></section>
+<section class="view" id="dynasty">
+<div class="section-head"><div><div class="kicker">LINEAGE & OFFICE</div><h1>가계도와 관직</h1><div class="desc">한 세대의 선택이 다음 세대의 재능과 신분, 혼인 관계를 결정한다.</div></div><span class="tag" id="dynastyGeneration">1대 가주</span></div>
+<div class="dynasty-layout">
+<section class="card"><div class="cardhead"><strong>가계도 · 世系</strong><span class="tiny" id="treeCount"></span></div><div class="cardpad"><div class="family-tree" id="tree"></div><div class="mini-head" style="margin-top:10px"><strong>후계자 지정</strong><span id="heirStatus"></span></div><div id="heirChoices" style="padding-top:8px"></div></div></section>
+<section class="card"><div class="cardhead"><strong>조정의 관직</strong><span class="tiny" id="officeRank">무관직</span></div><div class="cardpad"><p class="desc">과거에 급제하여 관직에 오른 뒤 경험과 영향력을 쌓아 승진합니다. 관직 활동은 이달의 행동력을 사용합니다.</p><div id="officeLadder"></div><button class="primary" id="officeAction" style="width:100%;margin-top:10px">과거 응시</button><div class="timeline-note" id="officeRequirements"></div></div></section>
+</div>
+<div class="dynasty-tip" id="legacyNote">가문의 세월이 흐르면 인물들은 성장하고, 후대가 가문의 이름을 이어갑니다.</div><div class="card" style="margin-top:12px"><div class="cardhead"><strong>혼인과 정치적 동맹</strong><span class="tiny">가문 관계</span></div><div class="cardpad"><p class="desc">성인이 된 미혼 자녀에게 경쟁 가문의 혼담을 제안할 수 있습니다. 성사되면 관계와 세력에 영향을 줍니다.</p><div id="marriagePanel"></div></div></div>
+</section><section class="view" id="chronicle"><div class="section-head"><div><div class="kicker">CHRONICLE OF THE HOUSE</div><h1>가문 연대기</h1><div class="desc">한 번 내린 결정은 기록되며, 때로는 세월이 흐른 뒤 돌아온다.</div></div></div><div class="timeline" id="timeline"></div></section>
+</div>
+</main></div>
+<nav class="mobile-bar" id="mobileNav">
+<button class="active" data-tab="court"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m3 10 9-7 9 7M5 10v11h14V10M9 21v-8h6v8"/></svg>본당</button>
+<button data-tab="family"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M17 5a3 3 0 0 1 0 6M18 14q3 2 3 7"/></svg>인물</button>
+<button data-tab="estate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 21h18M5 21V9l7-5 7 5v12"/></svg>영지</button>
+<button data-tab="politics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2 10h20L12 3 2 10ZM5 10v11M9 10v11M15 10v11M19 10v11M2 21h20"/></svg>정치</button>
+<button data-tab="chronicle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 5h16M4 12h16M4 19h16"/></svg>기록</button>
+</nav>
+<div class="overlay" id="eventOverlay" role="dialog" aria-modal="true" aria-labelledby="eventTitle"><div class="dialog"><div class="dialog-inner"><div class="eyebrow" id="eventKicker">가문의 사건</div><h2 id="eventTitle"></h2><p id="eventBody"></p><div class="choices" id="eventChoices"></div></div></div></div>
+<div class="overlay start-overlay" id="startOverlay" role="dialog" aria-modal="true" aria-labelledby="startTitle"><div class="start-screen"><div class="seal">金</div><div class="brand-kicker">1394 · HANSEONG</div><h2 id="startTitle">가문의 서</h2><p>무너진 가문은 다시 일어날 수 있을까.<br>변하는 왕조의 틈에서, 한 사람의 선택이<br>자손의 운명과 집안의 역사가 된다.</p><button class="primary" id="beginBtn">가문의 역사 시작하기 →</button><div class="hint">선택은 기록되며 진행 상황은 현재 브라우저에 자동 저장됩니다.</div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const SAVE_KEY="dynasty-chronicle-standalone-v6";
+const $=id=>document.getElementById(id);
+const monthNames=["정월","이월","삼월","사월","오월","유월","칠월","팔월","구월","시월","동짓달","섣달"];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>Math.round(n).toLocaleString("ko-KR");
+const initial=()=>({year:1394,month:1,turns:0,action:1,money:350,fame:20,study:15,power:8,buildings:[],completed:[],seenEvents:[],pending:[],dialog:null,log:[{year:1394,month:1,text:"한성부에 김씨 가문이 새로 터를 잡았다."}],family:[{id:"head",name:"김도윤",role:"가주",age:24,kind:"man",desc:"고려 말 몰락한 사족의 후예. 가문을 다시 일으키겠다는 뜻을 품었다."},{id:"spouse",name:"한서윤",role:"배우자",age:22,kind:"woman",desc:"가문의 살림을 함께 꾸려가는 동반자. 신중하고 총명하다."}],rivals:[{id:"lee",name:"이씨 가문",power:27,relation:-18,motto:"조정의 요직을 장악하려는 야심가"},{id:"park",name:"박씨 가문",power:17,relation:8,motto:"혼인과 교류로 세력을 다지는 중립 세력"},{id:"choi",name:"최씨 가문",power:14,relation:0,motto:"상업과 토지를 통해 부를 쌓는 신흥 가문"}],introSeen:false});
+let s;try{s=JSON.parse(localStorage.getItem(SAVE_KEY))||initial();s.dialog=null}catch(e){s=initial()}
+let tab="court",toastTimer=null;
+const buildings=[{id:"fields",han:"田",name:"논밭 확장",cost:180,income:45,desc:"논밭을 일구어 매달 45냥을 거둔다."},{id:"wing",han:"舍",name:"별채 증축",cost:420,income:0,fame:15,desc:"넓어진 저택에서 가문의 위세가 드러난다. 명성 +15."},{id:"academy",han:"學",name:"서당 건립",cost:350,income:0,fame:10,desc:"서책과 배움을 모으는 공간. 매달 학문 +2."},{id:"shop",han:"商",name:"객주 개설",cost:600,income:95,desc:"상인과 교역하며 매달 95냥을 번다."}];
+const goals=[{id:"wealth",title:"가문의 첫 재산",detail:"재산 500냥을 모으십시오.",reward:80,check:()=>s.money>=500},{id:"knowledge",title:"문장에 뜻을 두다",detail:"학문 40에 이르십시오.",reward:120,check:()=>s.study>=40},{id:"wing",title:"집안을 넓히다",detail:"가문 별채를 증축하십시오.",reward:150,check:()=>s.buildings.includes("wing")},{id:"repute",title:"한양에 이름을 알리다",detail:"명성 70에 이르십시오.",reward:200,check:()=>s.fame>=70},{id:"scholarship",title:"후학을 기르다",detail:"가문 서당을 건립하십시오.",reward:180,check:()=>s.buildings.includes("academy")}];
+const scenarios=[
+{id:"letter",min:2,title:"박씨 가문에서 온 서찰",body:"초겨울 바람을 타고 박씨 가문의 서찰이 도착했다. 혼인을 전제로 두 집안이 서로를 돕자는 제안이다. 그러나 이씨 가문은 이 일을 달가워하지 않을 것이다.",choices:[
+{label:"박씨와 동맹을 맺는다",detail:"박씨 관계 +25 · 명성 +6 · 훗날 동맹의 의무",effect:()=>{rel("park",25);s.fame+=6;later(3,"pledge")}},
+{label:"예물만 보내며 유보한다",detail:"재산 -60냥 · 박씨 관계 +10",ok:()=>s.money>=60,effect:()=>{s.money-=60;rel("park",10)}},
+{label:"거절하고 독자 노선을 걷는다",detail:"박씨 관계 -12 · 세력 +2",effect:()=>{rel("park",-12);s.power+=2}}]},
+{id:"exam",min:3,title:"과거 시험의 검은 소문",body:"한양 유생들 사이에 시제가 이미 새어나갔다는 말이 돈다. 누군가는 이씨 가문을 지목한다. 폭로하면 조정의 이목을 끌 수 있으나, 대가를 치를지도 모른다.",choices:[
+{label:"소문을 조사해 조정에 고한다",detail:"명성 +9 · 이씨 관계 -18 · 보복 위험",effect:()=>{s.fame+=9;rel("lee",-18);later(2,"retaliation")}},
+{label:"관여하지 않고 학문에 전념한다",detail:"학문 +8",effect:()=>{s.study+=8}},
+{label:"침묵의 대가를 받는다",detail:"재산 +100냥 · 명성 -8",effect:()=>{s.money+=100;s.fame=Math.max(0,s.fame-8);rel("lee",6)}}]},
+{id:"famine",min:5,title:"흉년의 문턱에서",body:"고을의 창고에 곡식이 줄어들고 있다. 마을 사람들이 김씨 가문의 대문 앞에 모여들었다. 그들 뒤로 아직 어린아이들의 얼굴이 보인다.",choices:[
+{label:"곡식을 풀어 모두를 돕는다",detail:"재산 -120냥 · 명성 +18 · 훗날 보답",ok:()=>s.money>=120,effect:()=>{s.money-=120;s.fame+=18;later(4,"repayment")}},
+{label:"살림에 맞게 나누어준다",detail:"재산 -50냥 · 명성 +7",ok:()=>s.money>=50,effect:()=>{s.money-=50;s.fame+=7}},
+{label:"집안의 곡식을 지킨다",detail:"재산 +70냥 · 명성 -12",effect:()=>{s.money+=70;s.fame=Math.max(0,s.fame-12)}}]},
+{id:"wanderer",min:6,title:"대문을 두드린 낯선 선비",body:"비에 젖은 젊은 선비가 가문의 문 앞에 선다. 머물 곳을 청하며, 언젠가 받은 은혜를 갚겠노라 약속한다. 하지만 그가 왜 고향을 떠났는지는 알 수 없다.",choices:[
+{label:"집안의 식객으로 들인다",detail:"재산 -80냥 · 학문 +4 · 새로운 인재",ok:()=>s.money>=80,effect:()=>{s.money-=80;s.study+=4;if(!s.family.some(p=>p.id==="guest"))s.family.push({id:"guest",name:"윤시헌",role:"식객 선비",age:26,kind:"man",desc:"어느 날 비를 피해 찾아온 선비. 숨겨진 사연이 있는 듯하다."});later(3,"guestSecret")}},
+{label:"서책을 빌려주고 돌려보낸다",detail:"학문 +5",effect:()=>{s.study+=5}},
+{label:"가문의 문을 닫는다",detail:"명성 -3",effect:()=>{s.fame=Math.max(0,s.fame-3)}}]},
+{id:"rival",min:8,title:"조정의 빈자리",body:"한성부 관청에 작은 자리가 비었다. 이씨 가문이 이미 사람을 보내고 있다는 소식이다. 이 자리를 차지하면 집안의 세력을 넓힐 기회가 된다.",choices:[
+{label:"돈과 인맥을 써서 경쟁한다",detail:"재산 -120냥 · 세력 +12 · 이씨 관계 -10",ok:()=>s.money>=120,effect:()=>{s.money-=120;s.power+=12;rel("lee",-10)}},
+{label:"정공법으로 실력을 증명한다",detail:"학문 +5 · 명성 +7",effect:()=>{s.study+=5;s.fame+=7}},
+{label:"경쟁을 피하고 살림을 돌본다",detail:"재산 +80냥",effect:()=>{s.money+=80}}]}];
+const followups={
+pledge:{title:"약속의 무게",body:"지난날 동맹을 약속했던 박씨 가문이 이씨의 압박을 받고 있다. 박씨의 가장은 예전에 건넨 서약을 기억하고 있다.",choices:[{label:"약속을 지키고 힘을 보탠다",detail:"박씨 관계 +20 · 이씨 관계 -14 · 세력 +7",effect:()=>{rel("park",20);rel("lee",-14);s.power+=7}},{label:"양쪽을 중재한다",detail:"세력 +5 · 박씨 관계 +5",effect:()=>{s.power+=5;rel("park",5)}},{label:"약속을 외면한다",detail:"박씨 관계 -24 · 명성 -6",effect:()=>{rel("park",-24);s.fame=Math.max(0,s.fame-6)}}]},
+retaliation:{title:"잊히지 않은 원한",body:"이씨 가문은 지난날 과거 시험의 폭로를 잊지 않았다. 하인들이 관청 주변에서 김씨 집안을 헐뜯는 소문을 들었다.",choices:[{label:"공개적으로 맞서다",detail:"재산 -55냥 · 세력 +6",ok:()=>s.money>=55,effect:()=>{s.money-=55;s.power+=6}},{label:"박씨에게 도움을 청하다",detail:"박씨 관계 -8 · 세력 +9",effect:()=>{rel("park",-8);s.power+=9}},{label:"때를 기다리며 물러서다",detail:"명성 -5 · 학문 +3",effect:()=>{s.fame=Math.max(0,s.fame-5);s.study+=3}}]},
+repayment:{title:"되돌아온 은혜",body:"흉년의 끝자락에서 김씨 집안이 굶주린 이들에게 건넨 곡식을 기억하는 사람들이 찾아왔다. 그들은 올해의 수확을 나누겠다고 한다.",choices:[{label:"마을 사람들과 영지를 가꾼다",detail:"재산 +180냥 · 명성 +5",effect:()=>{s.money+=180;s.fame+=5}},{label:"아이들이 배울 서책을 마련한다",detail:"학문 +9 · 명성 +12",effect:()=>{s.study+=9;s.fame+=12}}]},
+guestSecret:{title:"식객이 간직한 비밀",body:"윤시헌이 몇 달 동안 모아 둔 장부를 내밀었다. 고을 관리의 부당한 징세를 입증하는 기록이다. 이 문서를 어떻게 다룰 것인가.",choices:[{label:"기록을 조정에 올린다",detail:"세력 +12 · 명성 +8",effect:()=>{s.power+=12;s.fame+=8}},{label:"관리와 조용히 협상한다",detail:"재산 +170냥 · 명성 -5",effect:()=>{s.money+=170;s.fame=Math.max(0,s.fame-5)}}]}
+};
+const iconPortrait=(kind)=>{const hair=kind==="woman"?"#1f2529":"#252a2e",robe=kind==="woman"?"#a99e87":"#677b76";return '<svg viewBox="0 0 145 150" aria-hidden="true"><path d="M12 150q6-53 60-59 54 6 61 59" fill="'+robe+'"/><path d="M59 91v25l14 11 15-11V91" fill="#bf9982"/><ellipse cx="73" cy="63" rx="32" ry="39" fill="#d0ac91"/><path d="M40 63q-9-52 32-51 38 1 32 52L96 43 89 32 52 39Z" fill="'+hair+'"/><path d="M55 61h11m15 0h11" stroke="#41403c" stroke-width="2.5"/><path d="M68 81q5 4 10 0" stroke="#8c665a" stroke-width="2" fill="none"/><path d="M73 91v32" stroke="#af8977" stroke-width="2"/><path d="M49 111 73 134l22-23" stroke="#dfcfaf" fill="none" stroke-width="5"/><path d="M30 148Q47 117 56 118M116 148q-17-31-26-30" stroke="#253e3a" fill="none" stroke-width="2"/>'+(kind==="woman"?'<ellipse cx="73" cy="19" rx="27" ry="12" fill="#242a2c"/>':'<rect x="56" y="0" width="34" height="19" fill="#242a2c"/><rect x="44" y="16" width="58" height="6" fill="#303337"/>')+'</svg>'};
+function persist(){try{localStorage.setItem(SAVE_KEY,JSON.stringify({...s,dialog:null}))}catch(e){console.warn("Save unavailable",e)}}
+function record(text){s.log.unshift({year:s.year,month:s.month,text});s.log=s.log.slice(0,100)}
+function notify(t){const n=$("toast");n.textContent=t;n.style.display="block";clearTimeout(toastTimer);toastTimer=setTimeout(()=>n.style.display="none",2800)}
+function later(n,id){s.pending.push({turn:s.turns+n,id})}
+function rel(id,amount){const r=s.rivals.find(x=>x.id===id);if(r)r.relation=Math.max(-100,Math.min(100,r.relation+amount))}
+function income(){return s.buildings.reduce((a,id)=>a+(buildings.find(x=>x.id===id)?.income||0),0)}
+function rank(){return s.fame>=120?"명망 높은 명문가":s.fame>=70?"한양의 유력 가문":s.fame>=35?"성장하는 사족":"몰락한 사족"}
+function objectives(){for(const g of goals){if(!s.completed.includes(g.id)&&g.check()){s.completed.push(g.id);s.money+=g.reward;record("숙원 달성 — "+g.title+" (상금 "+g.reward+"냥)");notify("숙원 달성 · "+g.title+" · "+g.reward+"냥")}}}
+function season(){return ["봄","봄","봄","여름","여름","여름","가을","가을","가을","겨울","겨울","겨울"][s.month-1]}
+function navigate(id){tab=id;document.querySelectorAll(".view").forEach(el=>el.classList.toggle("active",el.id===id));document.querySelectorAll("[data-tab]").forEach(el=>el.classList.toggle("active",el.dataset.tab===id));window.scrollTo({top:0,behavior:"smooth"})}
+function refresh(){objectives();$("calendar").textContent="태조 "+(s.year-1391)+"년 · "+monthNames[s.month-1];$("era").textContent="조선 초기 · "+s.year+"년 · "+season();$("money").textContent=fmt(s.money);$("fame").textContent=fmt(s.fame);$("study").textContent=fmt(s.study);$("power").textContent=fmt(s.power);$("houseRank").textContent=rank();$("briefDate").textContent=s.year+"년 "+season()+", 한성부";
+$("brief").textContent=s.pending.length?"지난 선택에서 비롯한 인연과 원한이 아직 끝나지 않았다. 당신이 쌓아 올리는 것은 부뿐만 아니라 사람들이 기억할 가문의 이름이다.":s.turns<2?"고려의 그림자가 채 가시지 않은 한양. 새로운 왕조의 틈에서 김씨 가문은 다시 일어설 길을 찾는다.":"한 해의 풍경이 바뀌고 사람들의 마음도 달라진다. 이번 달에 뿌린 씨앗은 훗날 가문의 운명이 될 것이다.";
+$("actionCount").textContent="행동 "+s.action+" / 1";$("actionPip").classList.toggle("on",!!s.action);document.querySelectorAll("[data-action]").forEach(el=>el.disabled=!s.action);$("actionHint").textContent=s.action?"가문의 이번 달 행동을 결정하십시오. 이후 다음 달로 넘어갈 수 있습니다.":"이번 달 행동을 마쳤습니다. 다음 달로 진행하면 영지의 수익과 사건이 발생합니다.";
+$("estateName").textContent=s.buildings.includes("wing")?"김씨 대저택":"김씨 가옥";$("estateLevel").textContent=String(s.buildings.length+1).padStart(2,"0");$("estateStatus").textContent=s.buildings.length>=3?"번성한 가문":s.buildings.length?"터전을 넓히는 중":"초기 정착";$("fieldVisual").style.opacity=s.buildings.includes("fields")?".95":".2";$("leftBuilding").style.opacity=s.buildings.includes("wing")?"1":".16";$("rightBuilding").style.opacity=s.buildings.includes("academy")||s.buildings.includes("shop")?"1":".16";
+$("missions").innerHTML=goals.map((g,i)=>'<div class="mission '+(s.completed.includes(g.id)?"done":"")+'"><div class="mission-icon">'+(s.completed.includes(g.id)?"✓":String(i+1).padStart(2,"0"))+'</div><div class="mission-main"><div class="mission-title">'+esc(g.title)+'</div><div class="mission-detail">'+esc(g.detail)+'</div></div><div class="mission-reward">+'+g.reward+'냥</div></div>').join("");$("missionProgress").textContent=s.completed.length+" / "+goals.length+" 달성";
+$("recentNews").innerHTML=s.log.slice(0,4).map(l=>'<div class="news"><time>'+l.year+'년 '+monthNames[l.month-1]+'</time>'+esc(l.text)+'</div>').join("");
+$("familyCount").textContent=s.family.length+"인";$("familyCards").innerHTML=s.family.map(p=>'<article class="character"><div class="character-art">'+iconPortrait(p.kind)+'</div><div class="character-info"><div class="character-name">'+esc(p.name)+'</div><div class="character-role">'+esc(p.role)+' · '+p.age+'세</div><div class="character-desc">'+esc(p.desc)+'</div></div></article>').join("");
+$("monthlyIncome").textContent="월 수입 +"+income()+"냥";$("holdings").innerHTML=buildings.map(b=>{let owned=s.buildings.includes(b.id);return '<article class="holding '+(owned?"owned":"")+'"><div class="symbol">'+b.han+'</div><h3>'+b.name+'</h3><p>'+b.desc+'</p><button class="'+(owned?"ghost":"primary")+'" data-build="'+b.id+'" '+(owned||s.money<b.cost||!s.action?"disabled":"")+'>'+(owned?"건설 완료":fmt(b.cost)+"냥 · 건설")+'</button></article>'}).join("");
+$("rivalCards").innerHTML=s.rivals.map(r=>{const relationship=r.relation<=-25?"적대 관계":r.relation>=25?"우호 관계":"중립 관계";return '<article class="rival-card"><div class="rival-symbol">'+esc(r.name[0])+'</div><div class="rival-body"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="rival-name">'+esc(r.name)+'</span><span class="tag">'+relationship+'</span></div><div class="rival-desc">'+esc(r.motto)+'</div><div class="tiny">세력 '+r.power+' · 외교 관계 '+r.relation+'</div><div class="meter"><i style="width:'+Math.min(100,r.power)+'%"></i></div><div class="rival-actions"><button class="ghost" data-diplomacy="gift" data-target="'+r.id+'" '+(!s.action||s.money<50?"disabled":"")+'>예물 보내기 · 50냥</button><button class="ghost" data-diplomacy="pressure" data-target="'+r.id+'" '+(!s.action?"disabled":"")+'>견제하기</button></div></div></article>'}).join("");
+$("timeline").innerHTML=s.log.map(l=>'<div class="entry"><time>'+l.year+'년 '+monthNames[l.month-1]+'</time><p>'+esc(l.text)+'</p></div>').join("");
+$("nextBtn").disabled=!!s.dialog;persist()}
+function showEvent(ev,kind="event"){s.dialog={id:ev.id||kind,kind,ev};$("eventKicker").textContent=kind==="followup"?"RECKONING · 과거 선택의 대가":"EVENT · 가문의 운명을 가르는 순간";$("eventTitle").textContent=ev.title;$("eventBody").textContent=ev.body;$("eventChoices").innerHTML="";ev.choices.forEach((ch,i)=>{let b=document.createElement("button");b.className="choice";b.disabled=!!ch.ok&&!ch.ok();let title=document.createElement("b"),desc=document.createElement("span");title.textContent=String(i+1).padStart(2,"0")+"  "+ch.label;desc.textContent=ch.detail;b.append(title,desc);b.onclick=()=>{ch.effect();record(ev.title+" — "+ch.label);if(kind==="event")s.seenEvents.push(ev.id);s.dialog=null;$("eventOverlay").classList.remove("open");refresh();notify("결정이 가문의 역사에 기록되었습니다.")};$("eventChoices").appendChild(b)});$("eventOverlay").classList.add("open");persist()}
+function eventCheck(){let due=s.pending.findIndex(p=>p.turn<=s.turns);if(due>=0){let p=s.pending.splice(due,1)[0];showEvent(followups[p.id],"followup");return}
+if(s.turns>0&&s.turns%3===0){let available=scenarios.filter(ev=>s.turns>=ev.min&&!s.seenEvents.includes(ev.id));if(available.length)showEvent(available[0])}}
+function nextMonth(){if(s.dialog)return;if(s.action){notify("이번 달의 행동을 먼저 선택하십시오.");navigate("court");return}
+s.month++;s.turns++;if(s.month===13){s.month=1;s.year++;s.family.forEach(p=>p.age++);record("새해가 밝아 가문 사람들의 나이가 한 살 늘었다.")}
+let earned=income();s.money+=earned;if(s.buildings.includes("academy"))s.study+=2;s.action=1;
+for(let r of s.rivals){r.power+=Math.floor(Math.random()*3);if(Math.random()<.15)r.relation=Math.max(-100,Math.min(100,r.relation+(Math.random()<.5?-2:2)))}
+if(earned)record("영지의 월 수입 "+earned+"냥이 들어왔다.");
+if(s.turns%4===0){let r=s.rivals[0];r.power+=4;record("이씨 가문이 조정에서 영향력을 넓혔다.");if(r.power>s.power+15){s.fame=Math.max(0,s.fame-2);record("이씨 가문의 견제로 명성 2를 잃었다.")}}
+if(s.turns===12){s.family.push({id:"child1",name:"김연우",role:"자녀",age:0,kind:"man",desc:"가문의 다음 세대. 아직 그의 운명은 백지이다."});record("가문에 첫 아이가 태어났다.")}
+refresh();eventCheck()}
+const actions={learn:()=>{s.study+=7;s.fame+=1;return"학문을 익히며 학문 +7, 명성 +1을 얻었다."},earn:()=>{s.money+=110;return"영리하게 가산을 돌보아 110냥을 벌었다."},connect:()=>{s.fame+=8;s.power+=3;return"귀한 인연을 맺어 명성 +8, 세력 +3을 얻었다."},court:()=>{if(s.money<30){notify("관직 활동을 위한 비용 30냥이 부족합니다.");return null}s.money-=30;s.power+=7;s.fame+=3;return"조정에 나아가 세력 +7, 명성 +3을 얻었다."}};
+document.addEventListener("click",e=>{let t=e.target.closest("[data-tab],[data-action],[data-build],[data-diplomacy]");if(!t||s.dialog)return;
+if(t.dataset.tab){navigate(t.dataset.tab);return}
+if(t.dataset.action){if(!s.action)return;let res=actions[t.dataset.action]();if(!res)return;s.action=0;record(res);refresh();notify("이번 달의 결정이 기록되었습니다.");return}
+if(t.dataset.build){let b=buildings.find(b=>b.id===t.dataset.build);if(!b||!s.action||s.money<b.cost||s.buildings.includes(b.id))return;s.money-=b.cost;s.action=0;s.buildings.push(b.id);s.fame+=b.fame||0;record(b.name+" 공사가 끝났다.");refresh();notify(b.name+"이(가) 완공되었습니다.");return}
+if(t.dataset.diplomacy){if(!s.action)return;let r=s.rivals.find(r=>r.id===t.dataset.target);if(!r)return;if(t.dataset.diplomacy==="gift"){if(s.money<50)return;s.money-=50;rel(r.id,12);s.fame+=2;record(r.name+"에 예물을 보내 관계를 개선했다.")}else{rel(r.id,-18);s.power+=5;record(r.name+"을 견제하여 세력 +5를 얻었다.");if(r.id==="lee"&&r.relation<=-40&&!s.pending.some(p=>p.id==="retaliation"))later(2,"retaliation")}s.action=0;refresh();notify("외교 행동이 기록되었습니다.")}});
+$("goEstate").onclick=()=>navigate("estate");$("nextBtn").onclick=nextMonth;
+$("reset").onclick=()=>{if(confirm("이 독립 게임의 저장 기록을 초기화하고 다시 시작할까요?")){s=initial();persist();navigate("court");refresh();$("startOverlay").classList.add("open")}};
+$("beginBtn").onclick=()=>{s.introSeen=true;$("startOverlay").classList.remove("open");refresh()};
+if(!s.introSeen)$("startOverlay").classList.add("open");
+refresh();
+
+/* v2 systems — role assignments, living estate, personal stories and rival ambitions */
+function ensureV2(){
+ s.bonds??={head:100,spouse:52};s.roles??={};s.familyMoments??=[];s.agendas??={lee:"조정 장악",park:"혼인 동맹",choi:"상업 확장"};
+ s.v2History??=[];s.effects??={};s.legacy??=0;
+ s.family.forEach(p=>{if(s.bonds[p.id]===undefined)s.bonds[p.id]=p.id==="child1"?72:45});
+}
+const roleNames={none:"지정 없음",scholar:"학문 담당",steward:"살림 담당",envoy:"외교 담당"};
+function updateV2(){
+ ensureV2();
+ const estate=document.querySelector(".estate");estate.classList.remove("season-spring","season-summer","season-autumn","season-winter");
+ const sea=season()==="봄"?"spring":season()==="여름"?"summer":season()==="가을"?"autumn":"winter";estate.classList.add("season-"+sea);
+ const fallEls=$("estateFx").querySelectorAll(".estate-fall");fallEls.forEach(el=>{el.textContent=sea==="winter"?"❄":sea==="autumn"?"❦":sea==="spring"?"✿":"·";el.style.display=sea==="summer"?"none":"block"});
+ $("familyCards").innerHTML=s.family.map(p=>'<article class="character"><div class="character-art">'+iconPortrait(p.kind)+'</div><div class="character-info"><div class="character-name">'+esc(p.name)+'</div><div class="character-role">'+esc(p.role)+' · '+p.age+'세</div><div class="character-desc">'+esc(p.desc)+'</div><div class="character-meta"><span>친밀도 '+(s.bonds[p.id]??45)+'</span><span>'+esc(roleNames[s.roles[p.id]||"none"])+'</span></div></div></article>').join("");
+ $("bondCards").innerHTML=s.family.filter(p=>p.id!=="head").map(p=>{
+ let bond=s.bonds[p.id]??45,child=p.age<14,role=roleNames[s.roles[p.id]||"none"];
+ return '<div class="bond-item"><div class="bond-top"><span class="bond-name">'+esc(p.name)+'</span><span class="bond-badge">'+(bond>=75?"깊은 신뢰":bond>=45?"친밀한 관계":"서먹한 사이")+' · '+bond+'/100</span></div><div class="meter"><i style="width:'+bond+'%"></i></div><div class="bond-detail">현재 역할: '+esc(role)+(child?" · 아직 성인이 되지 않아 역할을 맡길 수 없습니다.":" · 이번 달에는 관계 행동에 행동력 1을 사용합니다.")+'</div><div class="bond-actions"><button class="ghost" data-bond="talk" data-person="'+esc(p.id)+'" '+(!s.action?"disabled":"")+'>함께 시간 보내기</button><button class="ghost" data-bond="gift" data-person="'+esc(p.id)+'" '+(!s.action||s.money<45?"disabled":"")+'>선물 보내기 · 45냥</button>'+(child?"":'<button class="ghost" data-bond="role" data-person="'+esc(p.id)+'" '+(!s.action?"disabled":"")+'>역할 변경</button>')+'</div></div>'
+ }).join("");
+ let influential=s.rivals.slice().sort((a,b)=>b.power-a.power)[0];
+ $("politicsTicker").innerHTML='<strong>조정의 세력 균형</strong><p>'+esc(influential.name)+'이(가) 현재 가장 큰 세력을 보유하고 있습니다. 각 가문은 저마다의 목적을 따라 행동하며, 당신의 명성과 관계를 평가합니다.</p><div class="npc-agenda">가문 긴장도 '+Math.max(0,Math.min(100,Math.round((influential.power-s.power)*2)))+' / 100</div>';
+ document.querySelectorAll(".rival-card").forEach((card,i)=>{let r=s.rivals[i];let target=card.querySelector(".rival-desc");if(target)target.textContent=r.motto+" · 최근 목표: "+(s.agendas[r.id]||"세력 강화")});
+}
+const refreshV1=refresh;refresh=function(){ensureV2();refreshV1();updateV2()};
+function familyAction(t){
+ if(!s.action)return;
+ const person=s.family.find(p=>p.id===t.dataset.person);if(!person)return;
+ const mode=t.dataset.bond;
+ if(mode==="talk"){s.bonds[person.id]=Math.min(100,s.bonds[person.id]+12);record(person.name+"과(와) 긴 이야기를 나누어 신뢰가 깊어졌다.")}
+ else if(mode==="gift"){if(s.money<45)return;s.money-=45;s.bonds[person.id]=Math.min(100,s.bonds[person.id]+19);record(person.name+"에게 선물을 보내 마음을 전했다.")}
+ else if(mode==="role"){if(person.age<14)return;const options=["none","scholar","steward","envoy"];const current=options.indexOf(s.roles[person.id]||"none");s.roles[person.id]=options[(current+1)%options.length];record(person.name+"에게 "+roleNames[s.roles[person.id]]+" 역할을 맡겼다.")}
+ s.action=0;refresh();notify("가족과의 결정이 역사에 기록되었습니다.");
+}
+document.addEventListener("click",e=>{let t=e.target.closest("[data-bond]");if(!t||s.dialog)return;familyAction(t)});
+function yearlyRelationship(){
+ s.family.forEach(p=>{if(p.id!=="head"){let change=Math.floor(Math.random()*5)-2;s.bonds[p.id]=Math.max(0,Math.min(100,(s.bonds[p.id]??45)+change))}});
+}
+function applyRoles(){
+ let results=[];for(let p of s.family){switch(s.roles[p.id]){
+ case "scholar":s.study+=2;results.push(p.name+"의 연구로 학문 +2");break;
+ case "steward":s.money+=30;results.push(p.name+"의 살림으로 재산 +30냥");break;
+ case "envoy":s.fame+=2;results.push(p.name+"의 외교로 명성 +2");break;
+ }}
+ return results;
+}
+function rivalAmbitions(){
+ const plans=[
+ {id:"lee",goal:"조정 장악",stat:"power",increase:3},
+ {id:"park",goal:"인맥 강화",stat:"relation",increase:1},
+ {id:"choi",goal:"상업 확장",stat:"power",increase:2}];
+ for(const x of plans){let r=s.rivals.find(r=>r.id===x.id);if(!r)continue;if(s.turns%3===0){s.agendas[x.id]=x.goal;r[x.stat]=Math.min(100,r[x.stat]+x.increase);if(x.id==="lee"&&r.power>s.power+20){s.fame=Math.max(0,s.fame-1);record("이씨 가문의 정치 공세로 명성 1을 잃었다.")}}}
+}
+const personalEvents=[
+ {title:"배우자의 부탁",body:"한서윤이 저녁상 앞에 조용히 앉았다. 가문을 키우는 일도 중요하지만, 이 집안 사람들이 서로를 돌보는 일 역시 잊지 말아 달라는 부탁이다.",choices:[
+ {label:"서윤의 뜻을 받아들이고 살림을 맡긴다",detail:"친밀도 +15 · 재산 +50냥",effect:()=>{s.bonds.spouse=Math.min(100,s.bonds.spouse+15);s.money+=50}},
+ {label:"지금은 가문의 출세가 우선이라고 말한다",detail:"세력 +5 · 친밀도 -13",effect:()=>{s.power+=5;s.bonds.spouse=Math.max(0,s.bonds.spouse-13)}}]},
+ {title:"식객의 충심",body:"윤시헌이 머물던 방에서 며칠째 밤늦도록 불이 꺼지지 않는다. 당신이 베푼 호의를 잊지 않았다고 하며 중요한 장부를 내밀었다.",choices:[
+ {label:"비밀 문서를 조정에 전달한다",detail:"세력 +9 · 친밀도 +8",effect:()=>{s.power+=9;s.bonds.guest=Math.min(100,(s.bonds.guest||45)+8)}},
+ {label:"가문 안에서 연구에 활용한다",detail:"학문 +11",effect:()=>{s.study+=11}}]}
+];
+const nextV1=nextMonth;nextMonth=function(){
+ if(s.dialog)return;
+ if(!s.action){let roleResults=applyRoles();if(roleResults.length)record(roleResults.join(" · "));yearlyRelationship()}
+ nextV1();
+ if(s.action===1){rivalAmbitions();refresh()}
+ // Consequences take precedence; never stack modal events.
+ if(!s.dialog&&s.turns>0&&s.turns%4===0){
+ let idx=s.family.some(p=>p.id==="guest"&&s.bonds.guest>=60)?1:s.bonds.spouse>=60?0:-1;
+ if(idx>=0&&!s.v2History.includes(idx)){
+ s.v2History.push(idx);const event=personalEvents[idx];showEvent({...event,id:"person-"+idx},"event")
+ }}
+};
+$("nextBtn").onclick=nextMonth;
+ensureV2();refresh();
+
+/* V3 compact intelligence layer: derived from real game state, no decorative placeholders. */
+function updateV3(){
+ ensureV2();
+ const avg=s.family.length>1?Math.round(s.family.filter(p=>p.id!=="head").reduce((a,p)=>a+(s.bonds[p.id]??45),0)/(s.family.length-1)):100;
+ const maxRival=Math.max(...s.rivals.map(r=>r.power));
+ $("intelTreasury").textContent=fmt(s.money)+"냥";$("intelFlow").textContent="월 수입 +"+fmt(income())+"냥";
+ $("intelFamily").textContent=s.family.length+"명";$("intelBond").textContent="평균 친밀도 "+avg;
+ $("intelEstate").textContent=s.buildings.length+" / "+buildings.length;
+ $("intelInfluence").textContent=fmt(s.power);$("intelRival").textContent="최강 경쟁 세력 "+fmt(maxRival);
+ $("intelQuest").textContent=s.completed.length+" / "+goals.length;$("intelPending").textContent=s.pending.length+"건";
+ $("miniFamilyCount").textContent=s.family.length+"명";
+ $("miniFamily").innerHTML=s.family.map(p=>'<div class="mini-row"><div><b>'+esc(p.name)+'</b><div class="secondary">'+esc(p.role)+' · '+p.age+'세 · '+esc(roleNames[s.roles[p.id]||"none"])+'</div></div><span class="record-chip">'+(p.id==="head"?"가주":"친밀 "+(s.bonds[p.id]??45))+'</span></div>').join('');
+ $("miniIncome").textContent="매월 +"+fmt(income())+"냥";
+ $("miniEstate").innerHTML=buildings.map(b=>'<div class="mini-row"><div><b>'+b.name+'</b><div class="secondary">'+(s.buildings.includes(b.id)?"운영 중":fmt(b.cost)+"냥 필요")+'</div></div><span class="'+(s.buildings.includes(b.id)?"good":"secondary")+'">'+(s.buildings.includes(b.id)?"+"+fmt(b.income||0)+"냥/월":"미건설")+'</span></div>').join('');
+ $("miniPolitics").innerHTML=s.rivals.map(r=>'<div class="mini-row"><div style="flex:1"><b>'+esc(r.name)+'</b><div class="mini-gauge"><i style="width:'+Math.min(100,r.power)+'%"></i></div></div><div style="text-align:right"><span class="'+(r.relation<0?"danger":"good")+'">세력 '+r.power+'</span><div class="secondary">관계 '+r.relation+'</div></div></div>').join('');
+ const activeGoals=goals.filter(g=>!s.completed.includes(g.id)).slice(0,3);
+ $("miniPlans").innerHTML=activeGoals.map(g=>'<div class="mini-row"><div><b>'+esc(g.title)+'</b><div class="secondary">'+esc(g.detail)+'</div></div><span class="record-chip">+'+g.reward+'냥</span></div>').join('')+(s.pending.length?'<div class="mini-row"><b>후속 사건 대기</b><span class="danger">'+s.pending.length+'건</span></div>':'')||'<div class="mini-row"><b>모든 숙원을 달성했습니다.</b></div>';
+ $("crawlText").textContent=(s.log[0]?s.log[0].text:"새로운 가문의 역사가 시작되었습니다.")+(s.pending.length?" · 과거 선택의 결과 "+s.pending.length+"건 대기 중":"");
+}
+const refreshV2=refresh;refresh=function(){refreshV2();updateV3()};
+refresh();
+
+
+/* V4: lineage, court career, adult marriages and hereditary traits. */
+const TRAITS=["학구적","담대한","치밀한","온화한","사교적","근면한","강직한","야심찬"];
+const OFFICES=[
+ {name:"무관직",study:0,power:0,cost:0,stipend:0,desc:"조정 밖의 사족"},
+ {name:"생원·진사",study:40,power:12,cost:70,stipend:8,desc:"과거 소과 합격"},
+ {name:"종9품 참봉",study:48,power:24,cost:100,stipend:18,desc:"첫 관직 진출"},
+ {name:"정7품 주서",study:65,power:45,cost:160,stipend:35,desc:"조정의 문서와 행정"},
+ {name:"정5품 정랑",study:85,power:68,cost:260,stipend:55,desc:"중앙 관료"},
+ {name:"정3품 당상관",study:110,power:100,cost:430,stipend:90,desc:"조정의 중신"}
+];
+function v4Init(){
+ s.generation??=1;s.heir??=null;s.office??=0;s.careerExperience??=0;s.marriages??=[];s.extraFamilies??=[];
+ s.personTraits??={};s.personStats??={};s.npcActions??=0;
+ for(let i=0;i<s.family.length;i++){
+ const p=s.family[i];if(!p.uid)p.uid=p.id;
+ if(!s.personTraits[p.uid])s.personTraits[p.uid]=[TRAITS[(i*3+s.generation)%TRAITS.length],TRAITS[(i*3+s.generation+3)%TRAITS.length]];
+ if(!s.personStats[p.uid])s.personStats[p.uid]={learning:18+i*4,leadership:14+i*3,diplomacy:20+i*2};
+ }
+}
+function characterStat(p,key){v4Init();return s.personStats[p.uid]?.[key]||0}
+function growPeople(){
+ v4Init();for(const p of s.family){
+ let st=s.personStats[p.uid];st.learning+=1+(s.roles[p.id]==="scholar"?1:0);st.leadership+=1+(s.roles[p.id]==="steward"?1:0);st.diplomacy+=1+(s.roles[p.id]==="envoy"?1:0);
+ }
+}
+function officeFunds(){return OFFICES[s.office||0].stipend||0}
+function renderV4(){
+ v4Init();
+ $("dynastyGeneration").textContent=s.generation+"대 가주";
+ $("generation").textContent="제"+s.generation+"대 가주 · "+OFFICES[s.office].name;
+ $("officeRank").textContent=OFFICES[s.office].name;
+ const head=s.family.find(p=>p.id==="head");
+ $("treeCount").textContent=s.family.length+"인 · 현 가주 "+(head?head.name:"");
+ $("tree").innerHTML=s.family.map(p=>'<article class="tree-node '+(p.id==="head"?"head":"")+' '+(p.uid===s.heir?"heir":"")+'"><div class="han">'+(p.id==="head"?"宗":p.role==="자녀"?"子":"人")+'</div><div class="who">'+esc(p.name)+'</div><div class="meta">'+esc(p.role)+' · '+p.age+'세'+(p.uid===s.heir?" · 후계자":"")+'</div><div class="traits">'+s.personTraits[p.uid].map(esc).join(" · ")+'</div><div class="stat-details"><span>학문 '+characterStat(p,"learning")+'</span><span>통솔 '+characterStat(p,"leadership")+'</span><span>외교 '+characterStat(p,"diplomacy")+'</span></div></article>').join("");
+ const eligible=s.family.filter(p=>p.role==="자녀"&&p.age>=15);
+ $("heirStatus").textContent=eligible.length?eligible.length+"명 후보":"성년 자녀 없음";
+ $("heirChoices").innerHTML=eligible.length?eligible.map(p=>'<button class="heir-option" data-heir="'+esc(p.uid)+'" '+(s.heir===p.uid?"disabled":"")+'> '+esc(p.name)+(s.heir===p.uid?" (현 후계자)":" · 후계자 지정")+'</button>').join(""):'<div class="desc">자녀가 15세가 되면 후계자로 지정할 수 있습니다. 가주가 65세에 이르면 성인 후계자가 가문을 잇습니다.</div>';
+ $("officeLadder").innerHTML=OFFICES.map((o,i)=>'<div class="career-step '+(i===s.office?"current":i<s.office?"passed":"")+'"><b>'+(i<s.office?"✓ ":i===s.office?"◆ ":"○ ")+esc(o.name)+'</b><span>'+esc(o.desc)+(i?" · 학문 "+o.study+" · 세력 "+o.power:"")+'</span></div>').join("");
+ const next=OFFICES[s.office+1];
+ $("officeAction").textContent=next?((s.office===0?"소과 응시 · ":"승진 도전 · ")+next.cost+"냥"):"최고 관직 달성";
+ $("officeAction").disabled=!next||!s.action||s.money<next?.cost||s.study<next?.study||s.power<next?.power;
+ $("officeRequirements").textContent=next?"다음 단계: "+next.name+" | 학문 "+s.study+"/"+next.study+" · 세력 "+s.power+"/"+next.power+" · 비용 "+next.cost+"냥 · 매달 녹봉 +"+next.stipend+"냥":"당상관에 올라 더 높은 관직은 없습니다.";
+ const children=s.family.filter(p=>p.role==="자녀"&&p.age>=16&&!s.marriages.some(m=>m.uid===p.uid));
+ $("marriagePanel").innerHTML=children.length?children.map(p=>'<div class="marriage-row"><div><strong>'+esc(p.name)+'</strong><div class="desc">'+p.age+'세 · 미혼</div></div><div class="desc">정치적 혼인을 맺으면 가문 사이의 관계가 깊어지고 새로운 경쟁 관계가 만들어집니다.</div><div class="bond-actions">'+s.rivals.map(r=>'<button class="ghost" data-marry="'+esc(p.uid)+'" data-with="'+r.id+'" '+(!s.action||s.money<100||r.relation< -40?"disabled":"")+'> '+esc(r.name)+' 혼담</button>').join("")+'</div></div>').join(""):'<div class="desc">혼인 가능한 성년 자녀가 없습니다. 자녀가 16세에 이르면 혼담이 열립니다.</div>';
+ const married=s.marriages.map(m=>'<div class="mini-row"><b>'+esc(m.name)+' · '+esc(m.house)+' 혼인</b><span class="good">동맹 유지</span></div>').join("");
+ $("marriagePanel").innerHTML+=married;
+ $("familyCards").innerHTML=s.family.map(p=>'<article class="character"><div class="character-art">'+iconPortrait(p.kind)+'</div><div class="character-info"><div class="character-name">'+esc(p.name)+'</div><div class="character-role">'+esc(p.role)+' · '+p.age+'세</div><div class="character-desc">'+esc(p.desc)+'</div><div class="character-meta"><span>친밀도 '+(s.bonds[p.id]??45)+'</span><span>'+esc(roleNames[s.roles[p.id]||"none"])+'</span>'+s.personTraits[p.uid].map(t=>'<span>'+esc(t)+'</span>').join('')+'</div><div class="stat-details"><span>학문 '+characterStat(p,"learning")+'</span><span>통솔 '+characterStat(p,"leadership")+'</span><span>외교 '+characterStat(p,"diplomacy")+'</span></div></div></article>').join("");
+ const e=$("miniPlans");if(e)e.innerHTML+='<div class="mini-row"><div><b>조정 관직</b><div class="secondary">'+OFFICES[s.office].name+' · 월 녹봉 +'+officeFunds()+'냥</div></div><button class="info-action" data-tab="dynasty">보기</button></div>';
+}
+const oldV3refresh=refresh;refresh=function(){v4Init();oldV3refresh();renderV4()};
+const oldV2next=nextMonth;
+nextMonth=function(){
+ if(s.dialog)return;
+ if(s.action===0){
+   s.money+=officeFunds();
+   if(officeFunds())record("관직의 녹봉 "+officeFunds()+"냥을 받았다.");
+   if((s.turns+1)%12===0)growPeople();
+ }
+ oldV2next();
+ if(!s.dialog&&s.turns>0&&s.turns%6===0){
+   const r=s.rivals[Math.floor(s.turns/6)%s.rivals.length];
+   if(r){r.power+=3;s.npcActions++;record(r.name+"이(가) 정계의 영향력을 확대했다.");}
+ }
+ // A hereditary handover is triggered only when the current head reaches 65.
+ const head=s.family.find(p=>p.id==="head");
+ if(head&&head.age>=65){
+   const heir=s.family.find(p=>p.uid===s.heir&&p.age>=15)||s.family.find(p=>p.role==="자녀"&&p.age>=15);
+   if(heir){
+     head.role="전대 가주";heir.role="가주";heir.id="head";head.id="retired-"+s.generation;
+     s.generation++;s.heir=null;s.office=Math.max(0,s.office-2);
+     record("가문 승계 — "+heir.name+"이(가) 제"+s.generation+"대 가주로 취임했다.");
+     notify("새로운 가주가 가문의 역사를 이어갑니다.");
+   }
+ }
+ refresh();
+};
+document.addEventListener("click",e=>{
+ let t=e.target.closest("[data-heir],[data-marry],#officeAction");if(!t||s.dialog)return;
+ if(t.dataset.heir){let p=s.family.find(p=>p.uid===t.dataset.heir&&p.age>=15&&p.role==="자녀");if(!p)return;s.heir=p.uid;record(p.name+"을(를) 후계자로 지명했다.");refresh();notify("후계자가 지정되었습니다.");return}
+ if(t.id==="officeAction"){
+  const next=OFFICES[s.office+1];if(!next||!s.action||s.money<next.cost||s.study<next.study||s.power<next.power)return;
+  s.money-=next.cost;s.action=0;s.office++;s.fame+=8;s.power+=2;
+  record("조정의 "+next.name+"에 올랐다. 집안의 위상이 높아졌다.");refresh();notify(next.name+" 임명");return
+ }
+ if(t.dataset.marry){
+  const p=s.family.find(p=>p.uid===t.dataset.marry&&p.role==="자녀"&&p.age>=16);
+  const r=s.rivals.find(r=>r.id===t.dataset.with);
+  if(!p||!r||!s.action||s.money<100||r.relation< -40||s.marriages.some(m=>m.uid===p.uid))return;
+  s.action=0;s.money-=100;s.marriages.push({uid:p.uid,name:p.name,house:r.name});
+  rel(r.id,30);s.fame+=12;s.power+=8;
+  record(p.name+"의 혼인이 "+r.name+"과 성사되어 동맹을 맺었다.");
+  refresh();notify("가문 혼인 동맹이 성사되었습니다.");
+ }
+});
+$("nextBtn").onclick=nextMonth;
+v4Init();refresh();
+
+
+/* V5 audit-driven long-term balancing. These run on live month boundaries. */
+const RECURRING=[
+ {title:"토지 조사",body:"관아에서 새 토지 장부를 작성한다. 토지를 넓히려면 소작인과 부역의 부담을 살펴야 한다.",choices:[
+  {label:"토지 정비에 투자한다",detail:"재산 -100냥 · 명성 +8",ok:()=>s.money>=100,effect:()=>{s.money-=100;s.fame+=8}},
+  {label:"인근 백성의 토지를 보호한다",detail:"명성 +6 · 세력 +2",effect:()=>{s.fame+=6;s.power+=2}},
+  {label:"조사 비용을 아낀다",detail:"재산 +50냥 · 명성 -5",effect:()=>{s.money+=50;s.fame=Math.max(0,s.fame-5)}}]},
+ {title:"조정의 인사 이동",body:"조정에서 관리들이 교체된다. 경쟁 가문은 각자 사람을 천거하며 새로운 관계를 모색하고 있다.",choices:[
+  {label:"유력 관료를 지원한다",detail:"세력 +7 · 재산 -80냥",ok:()=>s.money>=80,effect:()=>{s.power+=7;s.money-=80}},
+  {label:"지방 인재를 추천한다",detail:"명성 +8 · 학문 +3",effect:()=>{s.fame+=8;s.study+=3}},
+  {label:"중립을 유지한다",detail:"학문 +5",effect:()=>{s.study+=5}}]},
+ {title:"가문의 경사와 근심",body:"새해의 문턱에서 식솔들이 함께 모였다. 가문의 재산이 늘어도 사람 사이의 마음은 저절로 이어지지 않는다.",choices:[
+  {label:"집안 잔치를 연다",detail:"재산 -90냥 · 식솔 친밀도 +10",ok:()=>s.money>=90,effect:()=>{s.money-=90;Object.keys(s.bonds).forEach(k=>s.bonds[k]=Math.min(100,s.bonds[k]+10))}},
+  {label:"가계와 장부를 재정비한다",detail:"재산 +75냥 · 명성 -2",effect:()=>{s.money+=75;s.fame=Math.max(0,s.fame-2)}},
+  {label:"젊은 식솔에게 가르침을 준다",detail:"학문 +6 · 자녀 능력 상승",effect:()=>{s.study+=6;s.family.filter(p=>p.role==="자녀").forEach(p=>{if(s.personStats[p.uid])s.personStats[p.uid].learning+=4})}}]}
+];
+function v5Init(){s.taxesPaid??=0;s.expensesPaid??=0;s.births??=1;s.lastLegacyYear??=1394;s.storyLoop??=0;}
+function monthlyCosts(){v5Init();return 10+s.family.length*4+s.buildings.length*5+Math.floor(s.turns/120)*3;}
+function monthlyBase(){return 12+income()+officeFunds()+Object.values(s.roles||{}).filter(r=>r==="steward").length*30}
+function annualTax(){return Math.min(Math.max(0,s.money),Math.round(Math.max(0,s.money-2000)*.14)+s.buildings.length*45)}
+function updateV5(){
+ v5Init();$("econGross").textContent="+"+fmt(monthlyBase())+"냥 / 월";
+ $("econCosts").textContent="−"+fmt(monthlyCosts())+"냥 / 월";
+ $("econNet").textContent=(monthlyBase()-monthlyCosts()>=0?"+":"")+fmt(monthlyBase()-monthlyCosts())+"냥 / 월";
+ $("econTax").textContent=12-(s.turns%12)+"개월 뒤";
+ const note=$("legacyNote");if(note){const head=s.family.find(p=>p.id==="head");note.textContent="제"+s.generation+"대 가주 · "+(head?.name||"미상")+
+ " · "+(head?.age??0)+"세 | "+(s.heir?"지정 후계자 있음":"후계자 미지정")+
+ " | 세금 납부 "+fmt(s.taxesPaid)+"냥 · 가문 유지비 누적 "+fmt(s.expensesPaid)+"냥";
+ }
+}
+const formerRefresh=refresh;refresh=function(){formerRefresh();updateV5()};
+const formerNext=nextMonth;
+nextMonth=function(){
+ if(s.dialog||s.action)return formerNext();
+ v5Init();
+ // A living household pays maintenance, but never falls into negative currency.
+ const cost=monthlyCosts();s.money=Math.max(0,s.money+12-cost);s.expensesPaid+=cost;
+ if((s.turns+1)%12===0){
+   const tax=annualTax();s.money=Math.max(0,s.money-tax);s.taxesPaid+=tax;
+   if(tax>0)record("세곡과 가문 부담금 "+fmt(tax)+"냥을 납부하였다.");
+ }
+ // Prosperity is helpful but does not make a new dynasty immortal.
+ if((s.turns+1)%120===0){
+   const head=s.family.find(p=>p.id==="head");
+   const childCount=s.family.filter(p=>p.role==="자녀").length;
+   if(head&&head.age<55&&childCount<5){
+    const id="child-"+(s.births+1);s.births++;
+    s.family.push({id,uid:id,name:"김"+(["연서","지호","세윤","하람","도현"][s.births%5]),role:"자녀",age:0,kind:s.births%2?"woman":"man",desc:"새로운 세대에 태어난 가문의 자녀."});
+    record("집안에 또 다른 아이가 태어나 가문의 미래가 넓어졌다.");
+   }
+ }
+ formerNext();
+ // After the month has progressed, remove characters who reached advanced age.
+ if(s.turns%12===0){
+   const old=s.family.filter(p=>p.role!=="가주"&&p.age>=85);
+   for(const p of old){record(p.name+"이(가) 오랜 세월을 마치고 세상을 떠났다.");s.family=s.family.filter(x=>x!==p);delete s.roles[p.id]}
+ }
+ // Refresh recurring narratives only after an existing story has resolved.
+ if(!s.dialog&&s.turns>0&&s.turns%6===0){
+  const event=RECURRING[Math.floor(s.turns/6)%RECURRING.length];
+  s.storyLoop++;showEvent({...event,id:"loop-"+s.storyLoop},"recurring");
+ }
+ refresh();
+};
+$("nextBtn").onclick=nextMonth;
+v5Init();refresh();
+
+
+/* V6 idle and auto-month progression. Game time and real time are intentionally separate. */
+const IDLE_CAP_MS=12*60*60*1000;
+const IDLE_MS_PER_TICK=60*60*1000; // Each real hour yields one reduced production settlement.
+const AUTO_STEP_MS=2000;
+let autoTimer=null,autoPlaying=false;
+let idleClaimState=null;
+function v6Init(){
+ if(!Number.isFinite(s.idleLastSeen))s.idleLastSeen=Date.now();
+ if(!Number.isFinite(s.idleRemainderMs))s.idleRemainderMs=0;
+ if(!Number.isFinite(s.idleClaimCount))s.idleClaimCount=0;
+ if(!Array.isArray(s.idleReports))s.idleReports=[];
+ s.autoPreference={speed:1,stopOnEvent:true,autoStaff:true};
+}
+function countIdle(now=Date.now()){
+ v6Init();
+ const delta=Math.max(0,Math.min(IDLE_CAP_MS,now-s.idleLastSeen));
+ const total=Math.max(0,Math.min(IDLE_CAP_MS,s.idleRemainderMs+delta));
+ const ticks=Math.floor(total/IDLE_MS_PER_TICK);
+ return {ticks,elapsedMs:delta,remainderMs:total%IDLE_MS_PER_TICK};
+}
+function idleRate(){
+ // Capped real-hour resources; offline time never ages people or executes political events.
+ const stewardCount=Object.values(s.roles||{}).filter(r=>r==="steward").length;
+ const scholars=Object.values(s.roles||{}).filter(r=>r==="scholar").length;
+ const envoys=Object.values(s.roles||{}).filter(r=>r==="envoy").length;
+ const net=Math.max(0,Math.round((income()+12+stewardCount*30-monthlyCosts())*.5));
+ return {money:Math.min(150,net),study:Math.min(3,scholars),fame:Math.min(2,envoys)};
+}
+function settleIdle(showReport=true){
+ v6Init();
+ const now=Date.now(),pending=countIdle(now),rate=idleRate();
+ s.idleLastSeen=now;s.idleRemainderMs=pending.remainderMs;
+ if(pending.ticks<=0){persist();return null}
+ const earned={money:rate.money*pending.ticks,study:rate.study*pending.ticks,fame:rate.fame*pending.ticks};
+ s.money+=earned.money;s.study+=earned.study;s.fame+=earned.fame;s.idleClaimCount++;
+ const report={ticks:pending.ticks,earned,at:now};
+ s.idleReports.unshift(report);s.idleReports=s.idleReports.slice(0,8);
+ record("부재 중 가솔이 "+pending.ticks+"시간의 업무를 수행했다. 재산 +"+earned.money+"냥, 학문 +"+earned.study+", 명성 +"+earned.fame+".");
+ // Store timestamp and resources atomically in one localStorage set to prevent double claims.
+ persist();if(showReport)displayIdleReport(report);return report;
+}
+function displayIdleReport(r){
+ const l=$("idleLog");
+ l.innerHTML="<b>부재 중 경영 보고 · "+r.ticks+"시간</b> | 수입 +"+fmt(r.earned.money)+"냥 · 학문 +"+r.earned.study+" · 명성 +"+r.earned.fame+" (최대 12시간)";
+ l.classList.add("visible");
+}
+function stopAuto(reason){
+ if(autoTimer!==null){clearTimeout(autoTimer);autoTimer=null}
+ const was=autoPlaying;autoPlaying=false;updateAutoUI();
+ if(reason&&was)notify(reason);
+}
+function updateAutoUI(){
+ const start=$("autoStart"),stop=$("autoStop");
+ if(!start||!stop)return;
+ start.disabled=autoPlaying;stop.disabled=!autoPlaying;
+ start.classList.toggle("running",autoPlaying);
+ $("autoState").textContent=autoPlaying?"자동 진행 중 · 2초 / 1개월":"수동 진행 중";
+}
+function autoChoose(){
+ if(!s.action)return true;
+ // Automatic decisions are conservative and only take the two low-risk actions.
+ // Household roles execute as part of the existing month progression.
+ let choice=s.money<250?"earn":s.study<40?"learn":"earn";
+ let answer=actions[choice]();
+ if(!answer)return false;
+ s.action=0;record("자동 경영 — "+answer);refresh();
+ return true;
+}
+function autoStep(){
+ autoTimer=null;if(!autoPlaying)return;
+ if(s.dialog||$("eventOverlay").classList.contains("open")){stopAuto("중요 사건이 발생해 자동 진행을 중지했습니다.");return}
+ if(!autoChoose()){stopAuto("자동 행동을 진행할 수 없습니다.");return}
+ const before=s.turns;
+ nextMonth();
+ if(s.dialog||$("eventOverlay").classList.contains("open")){stopAuto("중요 사건 선택을 위해 자동 진행을 중지했습니다.");return}
+ if(s.turns===before){stopAuto("월 진행이 중단되었습니다.");return}
+ if(s.money===0){stopAuto("재산이 소진되어 자동 진행을 중지했습니다.");return}
+ scheduleAuto();
+}
+function scheduleAuto(){
+ if(!autoPlaying||autoTimer!==null)return;
+ autoTimer=setTimeout(autoStep,AUTO_STEP_MS);
+}
+$("autoStart").onclick=()=>{
+ if(autoPlaying||s.dialog||$("eventOverlay").classList.contains("open"))return;
+ settleIdle(false);
+ autoPlaying=true;updateAutoUI();scheduleAuto();notify("자동 월 진행을 시작했습니다.");
+};
+$("autoStop").onclick=()=>stopAuto("자동 진행을 일시 정지했습니다.");
+$("idleClaim").onclick=()=>{
+ stopAuto();
+ const report=settleIdle(true);
+ if(!report)notify("아직 정산 가능한 오프라인 수익이 없습니다.");
+ refresh();
+};
+const v6Event=showEvent;showEvent=function(ev,kind){
+ if(autoPlaying)stopAuto("중요 사건이 발생해 자동 진행을 중지했습니다.");
+ return v6Event(ev,kind);
+};
+const v6Next=nextMonth;nextMonth=function(){
+ if(!autoPlaying)settleIdle(false);
+ // Manually chosen actions and autoplay always use the same month-settlement rules.
+ v6Next();refresh();updateAutoUI();
+};
+const v6Reset=$("reset").onclick;
+$("reset").onclick=()=>{stopAuto();v6Reset();v6Init();updateAutoUI();$("idleLog").classList.remove("visible")};
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden){
+  stopAuto();
+  s.idleLastSeen=Date.now();persist();
+ }else{
+  // Time absent is counted once from the last backgrounding checkpoint.
+  const report=settleIdle(true);if(report)refresh();
+ }
+});
+window.addEventListener("pagehide",()=>{stopAuto();persist()});
+v6Init();
+if(s.introSeen){const report=settleIdle(true);if(report)refresh()}
+$("nextBtn").onclick=nextMonth;
+updateAutoUI();
+
+</script>
+</body>
+</html>
